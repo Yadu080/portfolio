@@ -133,7 +133,7 @@ New users have no learned embedding, so one is synthesised by averaging the item
         year=2026, category="data", role="Solo build", context="IBM Z Datathon 2026 · Wildcard theme",
         stack="Python, Flask, SQLite, React, TypeScript, IBM LinuxONE",
         repo_url=GH + "silence-engine", github_repo="Yadu080/silence-engine",
-        cover="silence-map.jpg", gallery=[("silence-overview.jpg", "Overview — expected versus observed activity across services")],
+        cover="silence-dashboard.webp", gallery=[("silence-map.jpg", "The silence map — amber cells fell below expectation, hatched cells have no trustworthy data")],
         cover_style="grid", featured=True, order=2,
         metrics=[("4", "triage hypotheses, each with evidence for and against"), ("8 wk", "strictly causal same-weekday baseline"),
                  ("s390x", "runs on IBM LinuxONE as well as macOS and Linux"), ("100%", "synthetic data — no real-world claims")],
@@ -206,7 +206,7 @@ Four analysers you can point at anything: paste a lyric for its emotional weathe
         year=2026, category="genai", role="Team project", context="Multimodal emotion AI · Research",
         stack="Python, FastAPI, React, PostgreSQL, Hugging Face, Groq, Cloud Run, GitHub Actions",
         repo_url=GH + "MoodScript", live_url="https://moodscript-frontend-2wr445ogxq-uc.a.run.app/",
-        github_repo="Yadu080/MoodScript", cover_style="waves", featured=True, order=4,
+        github_repo="Yadu080/MoodScript", cover_style="waves", featured=False, published=False, order=40,
         metrics=[("0.235 → 0.035", "text-model ECE after temperature scaling"), ("+7.11 pts", "best accuracy lift from calibrating before fusion"),
                  ("2", "modalities fused — text and face"), ("3", "languages: English, Hindi, Kannada")],
         body="""
@@ -237,7 +237,7 @@ Temperature-scaling each model *before* combining them lifted every classical co
         year=2026, category="health", role="Co-developed · team", context="AI for health",
         stack="Python, PyTorch, wav2vec2-XLS-R, scikit-learn, XGBoost, LightGBM, Flask",
         repo_url=GH + "Parkinson-s_voice_detection", github_repo="Yadu080/Parkinson-s_voice_detection",
-        cover="voicepd-hero.png", cover_style="bars", featured=True, order=5,
+        cover="voicepd-home.webp", cover_style="bars", featured=True, order=5,
         metrics=[("0.972", "cross-validated AUC (± 0.034)"), ("95.1%", "subject-level accuracy, 58 of 61"),
                  ("0.31", "AUC of hand-crafted features across languages — why we shipped wav2vec2"), ("3 s", "of “aaah” is enough")],
         body="""
@@ -284,13 +284,38 @@ Selected 20th among the top 100 teams out of 1,500+ in the Google Gen AI Academy
     ),
     # ---- archive ----------------------------------------------------------
     dict(
-        title="ModelHunter", kicker="Autonomous adversarial ML security evaluation platform.",
-        summary="Load a model, run white- and black-box attacks, apply defences, explain with GradCAM and SHAP, and export PDF reports — every metric from real execution.",
-        year=2026, category="security", role="Team project", context="ML security",
-        stack="PyTorch, FastAPI, SQLAlchemy, React, Captum, SHAP, Docker",
-        repo_url=GH + "Model_Hunter", github_repo="Yadu080/Model_Hunter", cover_style="grid", order=10,
-        metrics=[("5", "attacks: FGSM, PGD, C&W, ZOO, HopSkipJump"), ("3", "defence families"), ("3", "datasets: MNIST, CIFAR-10, GTSRB")],
-        body="Evaluates the robustness of CNN, ResNet18 and MobileNetV2 models against adversarial attacks through a web dashboard. Defences include adversarial training, ensembles and input preprocessing; metrics cover clean vs adversarial accuracy, attack success rate, confidence shift, transferability and a robustness score. Runs on CUDA, Apple MPS or CPU with automatic detection.",
+        title="ModelHunter", kicker="Attack a model, defend it, and measure exactly how much robustness each defence buys.",
+        summary="An adversarial-ML security lab: run white- and black-box attacks on vision models, apply defences, explain with GradCAM and SHAP, and export reports — every metric from real execution.",
+        year=2026, category="security", role="Team project", context="Adversarial ML security",
+        stack="PyTorch, FastAPI, SQLAlchemy, React, Material-UI, Captum, SHAP, Docker",
+        repo_url=GH + "Model_Hunter", github_repo="Yadu080/Model_Hunter",
+        cover="modelhunter-dashboard.webp", cover_style="grid", featured=True, order=4,
+        metrics=[("5", "attacks: FGSM, PGD, C&W, ZOO, HopSkipJump"), ("3", "defence families, compared run by run"),
+                 ("0–100", "robustness score from adversarial accuracy, attack success and retained confidence"), ("27", "backend tests passing")],
+        body="""
+## The problem
+A model that scores 98% on clean test data can still be fooled by changes a person would never notice. ModelHunter makes that measurable: pick a model and a dataset, attack it, defend it, and see how much robustness each defence actually buys.
+
+## What it does
+- **Models**: CNN, ResNet18 and MobileNetV2; train, load or upload checkpoints
+- **Datasets**: MNIST, CIFAR-10 and GTSRB, downloaded on first use
+- **Attacks**: white-box FGSM, PGD and Carlini–Wagner; black-box ZOO and HopSkipJump
+- **Defences**: adversarial training, ensemble majority vote, and input preprocessing (Gaussian blur, JPEG, feature squeezing)
+- **Explainability**: GradCAM and SHAP show where the model looks before and after an attack
+- **Reports**: PDF, HTML and CSV, with every run stored in SQLite
+
+## Measuring robustness
+Each evaluation reports clean and adversarial accuracy, accuracy drop, attack success rate, confidence shift, transferability and run time, rolled into one score:
+
+`0.4 × adversarial accuracy + 0.3 × (100 − attack success rate) + 0.3 × retained confidence`
+
+Scores are classed weak (0–30), moderate (31–60) or strong (61–100). Nothing on the dashboard is hard-coded: every value comes from running the real model, attack and defence.
+
+## Engineering
+- Thin FastAPI routes over a service layer; models, datasets, attacks and defences each sit in a registry, so adding one touches only its own folder
+- Checkpoints load with `weights_only=True` to block malicious pickles, and uploads are checked against path traversal
+- Runs on NVIDIA CUDA, Apple MPS or CPU with automatic detection; Docker Compose with an optional GPU profile
+""",
     ),
     dict(
         title="AI Codebase Analyzer", kicker="Ask any GitHub repository questions in plain English.",
@@ -298,7 +323,7 @@ Selected 20th among the top 100 teams out of 1,500+ in the Google Gen AI Academy
         year=2026, category="genai", role="Solo build", context="Retrieval-augmented generation",
         stack="Python, FastAPI, FAISS, Sentence-Transformers, Groq, Next.js",
         repo_url=GH + "AI-Codebase-Analyzer", live_url="https://democodebaseanalyser-q.streamlit.app/",
-        github_repo="Yadu080/AI-Codebase-Analyzer", cover_style="constellation", order=11, stars=3,
+        github_repo="Yadu080/AI-Codebase-Analyzer", cover="codebase-analyzer.webp", cover_style="constellation", order=11, stars=3,
         metrics=[("384-d", "MiniLM embeddings"), ("Top-5", "retrieved chunks to Llama 3.3 70B"), ("SHA", "indexes cached per commit")],
         body="Clones a public repository, splits it into semantically meaningful chunks, embeds them into a FAISS index and answers questions with the actual code as context. A static AST import graph maps module dependencies without executing anything, and the pipeline is hardened against command injection, memory blow-ups, vendored-code noise and cross-session leakage.",
     ),
