@@ -5,6 +5,7 @@
 {% block content %}
 {# ================================================================ HERO #}
 <section class="hero" aria-labelledby="hero-name">
+  {% if profile.hero_image %}<div class="hero__bg" aria-hidden="true"><img src="{{ profile.hero_image.url }}" alt="" fetchpriority="high" decoding="async" data-hero-bg></div>{% endif %}
   <canvas class="hero__canvas" data-latent aria-hidden="true"></canvas>
   <div class="hero__labels" data-latent-labels aria-hidden="true"></div>
 
