@@ -265,7 +265,7 @@ Hand-crafted acoustic features looked strong in-language but collapsed across la
         ),
         year=2026, category="genai", role="Team of 3 · CodeSickos", context="Google Gen AI Academy APAC · Top 20",
         stack="Python, Pandas, Streamlit, Gemini API, Vertex AI, Docker, Cloud Run, Cloud Build",
-        repo_url=GH + "CivicPulse-AI", github_repo="Yadu080/CivicPulse-AI", cover_style="rings", featured=True, order=6,
+        repo_url=GH + "CivicPulse-AI", github_repo="Yadu080/CivicPulse-AI", cover="civicpulse-dashboard.webp", cover_style="rings", featured=True, order=6,
         metrics=[("Top 20", "of 1,500+ teams across 12 APAC nations"), ("4", "metric priority scoreboard"),
                  ("0", "API keys stored in production — keyless Vertex AI auth"), ("4", "input formats: CSV, JSON, PDF, text")],
         body="""
@@ -332,7 +332,7 @@ Scores are classed weak (0–30), moderate (31–60) or strong (61–100). Nothi
         summary="A rule-based NLP detector for critical meaning drift in rewritten policies: dropped negations, must→may, missing exceptions, narrowed bounds and changed numbers — with evidence for every flag.",
         year=2026, category="genai", role="Solo build", context="Explainable NLP",
         stack="Python, Regex, Streamlit", repo_url=GH + "clauseguard", github_repo="Yadu080/clauseguard",
-        cover_style="bars", order=12,
+        cover="clauseguard-compare.webp", cover_style="bars", order=12,
         metrics=[("5", "explainable constraint checks"), ("152", "pair reproducible benchmark"), ("0", "LLMs or API keys needed")],
         body="Compares an original sentence with its rewrite and flags places where an important constraint may have been lost: a dropped *not*, a *must* that became *may*, a missing *unless*, a 75% that became 70%. Handles traps like “no more than” (a bound, not a negation) and “15 May” (a date, not a modal). Includes passage alignment, batch CSV audits and a CLI with exit codes.",
     ),
@@ -342,14 +342,14 @@ Scores are classed weak (0–30), moderate (31–60) or strong (61–100). Nothi
         year=2026, category="genai", role="Solo build", context="Knowledge tools",
         stack="Next.js, TypeScript, Express, RAG", repo_url=GH + "Synapse_Notebook_llm",
         live_url="https://synapse-notebook-llm.vercel.app/", github_repo="Yadu080/Synapse_Notebook_llm",
-        cover_style="waves", order=13, stars=1, metrics=[], body="",
+        cover="synapse-workspace.webp", cover_style="waves", order=13, stars=1, metrics=[], body="",
     ),
     dict(
         title="ShopEase RAG Support Assistant", kicker="Customer support that escalates instead of hallucinating.",
         summary="LangGraph state machine over ChromaDB with intent routing and four human-in-the-loop escalation triggers, at under $0.004 per query.",
         year=2026, category="genai", role="Solo build", context="Production RAG",
         stack="Python, LangGraph, ChromaDB, FastAPI, Groq", repo_url=GH + "RAG-Based-E-Commerce-Customer-Support-Assistant",
-        github_repo="Yadu080/RAG-Based-E-Commerce-Customer-Support-Assistant", cover_style="constellation", order=14,
+        github_repo="Yadu080/RAG-Based-E-Commerce-Customer-Support-Assistant", cover="shopease-chat.webp", cover_style="constellation", order=14,
         metrics=[("< $0.004", "per query"), ("4", "escalation triggers"), ("7", "routed intents")], body="",
     ),
     dict(
@@ -364,7 +364,7 @@ Scores are classed weak (0–30), moderate (31–60) or strong (61–100). Nothi
         summary="Gemini-powered reflection with an automatic model fallback ladder, owner-bound Firestore rules, Google SSO and zero-secret Cloud Run deployment.",
         year=2026, category="genai", role="Solo build", context="Google Cloud · Accelerate AI with Cloud Run",
         stack="React, TypeScript, Firebase, Firestore, Gemini API, Cloud Run, Secret Manager",
-        repo_url=GH + "Gemini_Journal", github_repo="Yadu080/Gemini_Journal", cover_style="waves", order=16, metrics=[], body="",
+        repo_url=GH + "Gemini_Journal", github_repo="Yadu080/Gemini_Journal", cover="gemini-journal.webp", cover_style="waves", order=16, metrics=[], body="",
     ),
     dict(
         title="WhatsApp Ordering Bot", kicker="Browse, cart, checkout and pay without leaving the chat.",
@@ -378,14 +378,14 @@ Scores are classed weak (0–30), moderate (31–60) or strong (61–100). Nothi
         summary="An LLM pipeline that reads a résumé against a job description like an experienced engineer, with a 0–100 score and a reasoned hire/hold decision.",
         year=2026, category="genai", role="Solo build", context="LLM pipelines",
         stack="Python, LLMs", repo_url=GH + "resume-screener-ai", github_repo="Yadu080/resume-screener-ai",
-        cover_style="bars", order=18, metrics=[], body="",
+        cover="resume-langsmith.webp", cover_style="bars", order=18, metrics=[], body="",
     ),
     dict(
         title="ASD Early-Screen", kicker="Secure, explainable early autism-risk screening on IBM LinuxONE.",
         summary="Logistic regression with SHAP explanations and encrypted model artefacts, built by team Code Warriors (GAT-174) for the IBM Z Datathon 2025.",
         year=2025, category="health", role="Team · Code Warriors", context="IBM Z Datathon 2025",
         stack="Python, scikit-learn, SHAP, Flask, IBM LinuxONE", repo_url=GH + "ASD_Early-Screen",
-        github_repo="Yadu080/ASD_Early-Screen", cover_style="rings", order=19, stars=1, metrics=[], body="",
+        github_repo="Yadu080/ASD_Early-Screen", cover="asd-system-flow.webp", cover_style="rings", order=19, stars=1, metrics=[], body="",
     ),
     dict(
         title="LexAssist", kicker="Legal-document Q&A for people who can't afford a lawyer for every contract.",
@@ -398,14 +398,14 @@ Scores are classed weak (0–30), moderate (31–60) or strong (61–100). Nothi
         summary="Flask app on Gemini 2.5 Flash with live extraction progress, summary history and ratings, exporting to TXT, PDF and DOCX.",
         year=2026, category="genai", role="Solo build", context="Document AI",
         stack="Python, Flask, Gemini API, SQLite, WebSockets", repo_url=GH + "AI-PDF_SUMMARIZER",
-        github_repo="Yadu080/AI-PDF_SUMMARIZER", cover_style="waves", order=21, metrics=[], body="",
+        github_repo="Yadu080/AI-PDF_SUMMARIZER", cover="pdf-summarizer.webp", cover_style="waves", order=21, metrics=[], body="",
     ),
     dict(
         title="Toxic Plant Identification", kicker="A CNN that tells toxic plants from safe ones.",
         summary="TensorFlow/Keras image classifier served through a Flask web interface, built with Sanjay and Rudraksh for the IBM Z Datathon 2024.",
         year=2024, category="ml", role="Team of 3", context="IBM Z Datathon 2024",
         stack="TensorFlow, Keras, OpenCV, Flask", repo_url=GH + "TOXIC_PLANT_IDENTIFICATION",
-        github_repo="Yadu080/TOXIC_PLANT_IDENTIFICATION", cover_style="grid", order=22, metrics=[], body="",
+        github_repo="Yadu080/TOXIC_PLANT_IDENTIFICATION", cover="toxic-plant-screens.webp", cover_style="grid", order=22, metrics=[], body="",
     ),
     dict(
         title="Mentcare Patient Management", kicker="A software-engineering case study.",
@@ -501,6 +501,8 @@ class Command(BaseCommand):
         for k, v in PROFILE.items():
             setattr(profile, k, v)
         profile.save()
+        if not profile.hero_image and (f := optimised("hero-landscape.webp", max_width=2400)):
+            profile.hero_image.save(f.name, f, save=True)
 
         for i, (value, label, note) in enumerate(STATS):
             Stat.objects.create(value=value, label=label, note=note, order=i)

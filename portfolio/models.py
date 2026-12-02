@@ -62,6 +62,10 @@ class SiteProfile(models.Model):
     twitter_url = models.URLField(blank=True)
     resume = models.FileField(upload_to="resume/", blank=True, help_text="PDF shown as 'Résumé'.")
     portrait = models.ImageField(upload_to="profile/", blank=True)
+    hero_image = models.ImageField(
+        upload_to="profile/", blank=True,
+        help_text="Background behind your name at the top of the site. Dark, wide images work best (2400 × 1400 or larger).",
+    )
     closing_heading = models.CharField(
         max_length=160, default="Let's build something that *shows its work.*"
     )

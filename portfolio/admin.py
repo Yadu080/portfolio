@@ -57,7 +57,7 @@ def publish_view(request):
 @admin.register(SiteProfile)
 class SiteProfileAdmin(admin.ModelAdmin):
     fieldsets = [
-        ("Hero", {"fields": ["full_name", "hero_first_line", "hero_second_line", "role", "statement"]}),
+        ("Hero", {"fields": ["full_name", "hero_first_line", "hero_second_line", "role", "statement", "hero_image"]}),
         ("About", {"fields": ["manifesto", "bio", "currently", "location", "timezone"]}),
         ("Availability", {"fields": ["open_to_work", "availability_text"]}),
         ("Links & files", {"fields": ["email", "github_username", "github_url", "linkedin_url", "twitter_url", "resume", "portrait"]}),
