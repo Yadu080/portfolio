@@ -157,7 +157,7 @@
         {% endfor %}
       </div>
 
-      <h3 class="ledger-title label" id="events">Hackathons, datathons &amp; programs</h3>
+      <h3 class="ledger-title label" id="events">Hackathons, papers &amp; programs</h3>
       <ul class="ledger">
         {% for a in achievements %}
         <li class="ledger__row" data-reveal>
@@ -238,6 +238,7 @@
       </a>
       {% endif %}
       <ul class="contact__links mono">
+        {% if profile.phone %}<li><a href="tel:{{ profile.phone|cut:" " }}">{{ profile.phone }}</a></li>{% endif %}
         {% if profile.linkedin_url %}<li><a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn ↗</a></li>{% endif %}
         {% if profile.github_url %}<li><a href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub ↗</a></li>{% endif %}
         {% if profile.resume %}<li><a href="{{ profile.resume.url }}" target="_blank" rel="noopener">Résumé ↗</a></li>{% endif %}

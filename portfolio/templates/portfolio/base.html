@@ -80,6 +80,7 @@
         <ul class="footer__list">
           {% if profile.github_url %}<li><a href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub ↗</a></li>{% endif %}
           {% if profile.linkedin_url %}<li><a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn ↗</a></li>{% endif %}
+          {% if profile.phone %}<li><a href="tel:{{ profile.phone|cut:" " }}">{{ profile.phone }}</a></li>{% endif %}
           {% if profile.twitter_url %}<li><a href="{{ profile.twitter_url }}" target="_blank" rel="noopener">X / Twitter ↗</a></li>{% endif %}
           {% if profile.resume %}<li><a href="{{ profile.resume.url }}" target="_blank" rel="noopener">Résumé (PDF) ↗</a></li>{% endif %}
         </ul>

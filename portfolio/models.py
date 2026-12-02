@@ -53,6 +53,10 @@ class SiteProfile(models.Model):
         max_length=120, default="Open to AI Engineer & Data Scientist roles"
     )
     email = models.EmailField(blank=True)
+    phone = models.CharField(
+        max_length=30, blank=True,
+        help_text="Shown in the Contact section with a tap-to-call link, e.g. +91 81972 88398. Leave blank to hide.",
+    )
     github_username = models.CharField(
         max_length=60, default="Yadu080",
         help_text="Used by 'Import from GitHub' in the Projects admin.",
@@ -210,6 +214,7 @@ class Achievement(Orderable):
     KIND_CHOICES = [
         ("award", "Award / Ranking"),
         ("hackathon", "Hackathon / Datathon"),
+        ("research", "Paper / Research"),
         ("program", "Program"),
         ("leadership", "Leadership"),
     ]
