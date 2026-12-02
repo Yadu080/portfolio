@@ -60,7 +60,7 @@ class SiteProfileAdmin(admin.ModelAdmin):
         ("Hero", {"fields": ["full_name", "hero_first_line", "hero_second_line", "role", "statement", "hero_image"]}),
         ("About", {"fields": ["manifesto", "bio", "currently", "location", "timezone"]}),
         ("Availability", {"fields": ["open_to_work", "availability_text"]}),
-        ("Links & files", {"fields": ["email", "github_username", "github_url", "linkedin_url", "twitter_url", "resume", "portrait"]}),
+        ("Links & files", {"fields": ["email", "phone", "github_username", "github_url", "linkedin_url", "twitter_url", "resume", "portrait"]}),
         ("Closing & SEO", {"fields": ["closing_heading", "meta_description"]}),
     ]
 

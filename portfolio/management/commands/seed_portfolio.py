@@ -66,6 +66,7 @@ PROFILE = dict(
     open_to_work=True,
     availability_text="Open to AI Engineer & Data Scientist roles — on-site, hybrid or remote",
     email="yadunandanmn@gmail.com",
+    phone="+91 81972 88398",
     github_username="Yadu080",
     github_url="https://github.com/Yadu080",
     linkedin_url="https://www.linkedin.com/in/yadunandan-m-nimbalkar-45950b211/",
@@ -80,8 +81,8 @@ PROFILE = dict(
 STATS = [
     ("8.83", "CGPA", "B.E. CSE (AI & ML), 7th semester"),
     ("Top 20", "of 1,500+ teams", "Google Gen AI Academy APAC 2026"),
-    ("39", "public repositories", "github.com/Yadu080"),
-    ("10", "certifications", "Google, IBM, Cisco, Scaler"),
+    ("652", "rank of 32,000+ teams", "Amazon ML Challenge 2026"),
+    ("11", "certifications", "NPTEL, Google, IBM, Cisco, Scaler"),
 ]
 
 # ---------------------------------------------------------------------------
@@ -124,6 +125,37 @@ New users have no learned embedding, so one is synthesised by averaging the item
 """,
     ),
     dict(
+        title="Business Entity Resolution",
+        kicker="Knowing when two messy records are the same business — and when they are not.",
+        summary=(
+            "Amazon ML Challenge 2026: a multi-stage pipeline that links records of the same real-world business "
+            "across three noisy sources. Rank 652 of 32,000+ teams with an overall score of 0.983806."
+        ),
+        year=2026, category="data", role="Team of 4", context="Amazon ML Challenge 2026 · 72-hour hackathon",
+        stack="Python, LightGBM, pandas, NumPy, numba, rapidfuzz, scikit-learn",
+        cover_style="constellation", featured=True, order=2,
+        gallery=[("amazon-ml-rank.webp", "Final standing: rank 652, overall score 0.983806.")],
+        metrics=[("652", "rank among 32,000+ teams"), ("0.9838", "overall score (macro F0.5)"),
+                 ("24M", "business records normalised across three sources"), ("72 h", "from problem statement to final submission")],
+        body="""
+## The problem
+Three independent sources of business records (name, address, country) with no shared IDs. For every business in the reference source, find every record in the other two that is the same real-world business, despite inconsistent names, incomplete addresses, spelling variations, transliterations and missing information. The metric weighted precision twice as heavily as recall, so the hard part was not finding similar records. It was knowing when two records should **not** be matched.
+
+## The pipeline
+- **Normalisation**: Unicode clean-up, legal forms (LLC, Pvt Ltd) split out, canonical address forms, house numbers extracted, and an Indic-to-Latin dictionary learned from the training pairs
+- **Candidate generation and blocking**: TF-IDF-weighted identity keys searched with a custom numba inverted index cut the comparisons to about 40 candidates per business while keeping roughly 99% of true matches
+- **Pair matching**: a LightGBM model on about 70 country-agnostic features, including fuzzy name and address similarity, IDF-weighted overlap, house-number agreement and how unique a name is
+- **Graph stage**: a second LightGBM reads the whole candidate graph (how strongly each record is claimed by competing businesses) before a one-owner decision rule
+- **Decision strategy**: thresholds tuned to balance precision and recall, because false merges cost more than validation suggested
+
+## What we learned
+Approaches that looked promising on validation did not always move the leaderboard. Each iteration came from error analysis rather than intuition: questioning assumptions, reading the records we got wrong, and keeping only what the evidence supported.
+
+## Team
+Built in 72 hours with Aadithya A R, Rudraksh Joshi and Kenisha P.
+""",
+    ),
+    dict(
         title="Silence Engine",
         kicker="Detect what should have happened, but didn't.",
         summary=(
@@ -134,7 +166,7 @@ New users have no learned embedding, so one is synthesised by averaging the item
         stack="Python, Flask, SQLite, React, TypeScript, IBM LinuxONE",
         repo_url=GH + "silence-engine", github_repo="Yadu080/silence-engine",
         cover="silence-dashboard.webp", gallery=[("silence-map.jpg", "The silence map — amber cells fell below expectation, hatched cells have no trustworthy data")],
-        cover_style="grid", featured=True, order=2,
+        cover_style="grid", featured=True, order=3,
         metrics=[("4", "triage hypotheses, each with evidence for and against"), ("8 wk", "strictly causal same-weekday baseline"),
                  ("s390x", "runs on IBM LinuxONE as well as macOS and Linux"), ("100%", "synthetic data — no real-world claims")],
         body="""
@@ -171,7 +203,7 @@ The silence map shows each service as a row and each day as a cell: amber means 
         repo_url=GH + "musicdna", github_repo="Yadu080/musicdna",
         cover="musicdna-galaxy.png",
         gallery=[("musicdna-landing.png", "Landing — “Your taste, mapped.”"), ("musicdna-report.png", "The DNA report: archetype, genre gravity and eras")],
-        cover_style="constellation", featured=True, order=3,
+        cover_style="constellation", featured=True, order=4,
         metrics=[("118", "tests, strict TypeScript"), ("60 fps", "on an 8 GB MacBook Air, no GPU"),
                  ("1", "draw call for every star in the galaxy"), ("8", "musical archetypes")],
         body="""
@@ -234,10 +266,11 @@ Temperature-scaling each model *before* combining them lifted every classical co
             "A multilingual self-supervised speech model (wav2vec2-XLS-R) that screens for Parkinson's "
             "from a sustained vowel — evaluated with subject-grouped cross-validation."
         ),
-        year=2026, category="health", role="Co-developed · team", context="AI for health",
+        year=2026, category="health", role="Co-developed · team of 6", context="AI for health · Paper at ICITEEB-2026",
         stack="Python, PyTorch, wav2vec2-XLS-R, scikit-learn, XGBoost, LightGBM, Flask",
         repo_url=GH + "Parkinson-s_voice_detection", github_repo="Yadu080/Parkinson-s_voice_detection",
-        cover="voicepd-home.webp", cover_style="bars", featured=True, order=5,
+        cover="voicepd-home.webp", cover_style="bars", featured=True, order=6,
+        gallery=[("voicepd-iciteeb-certificate.webp", "Certificate of participation: paper presented at ICITEEB-2026, Chandigarh University, 18–19 September 2026.")],
         metrics=[("0.972", "cross-validated AUC (± 0.034)"), ("95.1%", "subject-level accuracy, 58 of 61"),
                  ("0.31", "AUC of hand-crafted features across languages — why we shipped wav2vec2"), ("3 s", "of “aaah” is enough")],
         body="""
@@ -253,6 +286,9 @@ Everything is evaluated with 5-fold **subject-grouped** cross-validation, so no 
 ## The cross-language finding
 Hand-crafted acoustic features looked strong in-language but collapsed across languages — Italian-trained to English-tested AUC of **0.31**, worse than chance. The multilingual self-supervised model did not care what language you speak, so that is the model that shipped, behind a Flask API accepting six audio formats.
 
+## Paper
+We wrote this work up as **“Early Detection of Parkinson’s Disease using Machine Learning on Voice Biomarkers”** (Paper ID 238), co-authored with Aadithya A R, Kenisha P, Naman A U, Shreya V and Shruthishree S H. It was presented at the 3rd International Conference on Innovative Trends in Electrical, Electronics and Bio-Technology Engineering (**ICITEEB-2026**), held at Chandigarh University, Mohali on 18–19 September 2026 in collaboration with Nova Science Publishers.
+
 *A screening prototype, not a diagnostic tool.*
 """,
     ),
@@ -265,7 +301,7 @@ Hand-crafted acoustic features looked strong in-language but collapsed across la
         ),
         year=2026, category="genai", role="Team of 3 · CodeSickos", context="Google Gen AI Academy APAC · Top 20",
         stack="Python, Pandas, Streamlit, Gemini API, Vertex AI, Docker, Cloud Run, Cloud Build",
-        repo_url=GH + "CivicPulse-AI", github_repo="Yadu080/CivicPulse-AI", cover="civicpulse-dashboard.webp", cover_style="rings", featured=True, order=6,
+        repo_url=GH + "CivicPulse-AI", github_repo="Yadu080/CivicPulse-AI", cover="civicpulse-dashboard.webp", cover_style="rings", featured=True, order=7,
         metrics=[("Top 20", "of 1,500+ teams across 12 APAC nations"), ("4", "metric priority scoreboard"),
                  ("0", "API keys stored in production — keyless Vertex AI auth"), ("4", "input formats: CSV, JSON, PDF, text")],
         body="""
@@ -289,7 +325,7 @@ Selected 20th among the top 100 teams out of 1,500+ in the Google Gen AI Academy
         year=2026, category="security", role="Team project", context="Adversarial ML security",
         stack="PyTorch, FastAPI, SQLAlchemy, React, Material-UI, Captum, SHAP, Docker",
         repo_url=GH + "Model_Hunter", github_repo="Yadu080/Model_Hunter",
-        cover="modelhunter-dashboard.webp", cover_style="grid", featured=True, order=4,
+        cover="modelhunter-dashboard.webp", cover_style="grid", featured=True, order=5,
         metrics=[("5", "attacks: FGSM, PGD, C&W, ZOO, HopSkipJump"), ("3", "defence families, compared run by run"),
                  ("0–100", "robustness score from adversarial accuracy, attack success and retained confidence"), ("27", "backend tests passing")],
         body="""
@@ -417,15 +453,23 @@ Scores are classed weak (0–30), moderate (31–60) or strong (61–100). Nothi
 ]
 
 ACHIEVEMENTS = [
+    dict(headline="Rank 652", title="of 32,000+ teams — Amazon ML Challenge 2026",
+         organization="Amazon · 72-hour hackathon on Unstop", year="2026", kind="award", highlight=True, order=0,
+         description="Business entity resolution across three noisy data sources, with an overall score of 0.983806. A team of four with Aadithya A R, Rudraksh Joshi and Kenisha P.",
+         project="Business Entity Resolution"),
     dict(headline="Top 20", title="of 1,500+ teams — Google Gen AI Academy APAC, Cohort 2",
          organization="Google Cloud × Hack2skill", year="2026", kind="award", highlight=True, order=1,
          description="Team CodeSickos was selected 20th among the top 100 teams from 12 Asia-Pacific nations for CivicPulse AI.",
          project="CivicPulse AI"),
     dict(headline="Elite", title="Invited to the Gen AI Elite Club",
-         organization="Google Cloud × Hack2skill", year="2026", kind="award", highlight=True, order=2,
+         organization="Google Cloud × Hack2skill", year="2026", kind="award", highlight=True, order=3,
          description="Alumni community for top-performing participants of the Gen AI Academy APAC Edition."),
+    dict(headline="Paper", title="Presented at ICITEEB-2026 — Early Detection of Parkinson’s Disease using Machine Learning on Voice Biomarkers",
+         organization="Chandigarh University × Nova Science Publishers", year="2026", kind="research", highlight=True, order=2,
+         description="3rd International Conference on Innovative Trends in Electrical, Electronics and Bio-Technology Engineering, 18–19 September 2026. Paper ID 238, co-authored with Aadithya A R, Kenisha P, Naman A U, Shreya V and Shruthishree S H.",
+         project="Voice·PD"),
     dict(headline="Head Boy", title="School Head Boy & Best Student of the Year",
-         organization="Podar International School, Bengaluru", year="2021", kind="leadership", highlight=True, order=3,
+         organization="Podar International School, Bengaluru", year="2021", kind="leadership", highlight=True, order=4,
          description="Elected to lead the student body and coordinate school-wide initiatives."),
     dict(title="IBM Z Datathon 2026 — Silence Engine", organization="IBM · Theme 3, Wildcard “Beyond the Obvious”",
          year="2026", kind="hackathon", order=10, project="Silence Engine"),
@@ -445,6 +489,8 @@ ACHIEVEMENTS = [
 
 CB = "https://www.cloudskillsboost.google/public_profiles/f60561b8-1334-4239-8f78-7d8e8a1bbda6/badges/"
 CERTIFICATIONS = [
+    ("Deep Learning for Natural Language Processing", "NPTEL · IIT Kharagpur", date(2026, 10, 1), "",
+     "Deep learning, NLP · 12 weeks"),
     ("AI Fundamentals: Foundations for Understanding AI", "IBM", date(2026, 7, 1),
      "https://www.credly.com/badges/6e8cc074-ec40-4762-a168-cfc73bc20030", ""),
     ("Engineer AI Agents with Agent Development Kit (ADK)", "Google", date(2026, 5, 1),
