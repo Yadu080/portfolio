@@ -26,7 +26,7 @@
 
   <figure class="case__cover wrap" data-reveal-media>
     {% if project.cover %}
-      <img src="{{ project.cover.url }}" alt="{{ project.title }} — interface screenshot" decoding="async">
+      <img src="{{ project.cover.url }}" srcset="{{ project.cover|srcset }}" sizes="100vw" alt="{{ project.title }} — interface screenshot" decoding="async">
     {% else %}
       <canvas class="cover" data-cover="{{ project.cover_style }}" data-seed="{{ project.slug }}" data-label="{{ project.title }}"></canvas>
     {% endif %}
@@ -59,7 +59,7 @@
   <div class="case__gallery wrap">
     {% for img in project.images.all %}
       <figure data-reveal-media>
-        <img src="{{ img.image.url }}" alt="{{ img.caption|default:project.title }}" loading="lazy" decoding="async">
+        <img src="{{ img.image.url }}" srcset="{{ img.image|srcset }}" sizes="(max-width: 860px) 100vw, 60vw" alt="{{ img.caption|default:project.title }}" loading="lazy" decoding="async">
         {% if img.caption %}<figcaption class="mono">{{ img.caption }}</figcaption>{% endif %}
       </figure>
     {% endfor %}
