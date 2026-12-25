@@ -70,6 +70,10 @@ class SiteProfile(models.Model):
         upload_to="profile/", blank=True,
         help_text="Background behind your name at the top of the site. Dark, wide images work best (2400 × 1400 or larger).",
     )
+    case_image = models.ImageField(
+        upload_to="profile/", blank=True,
+        help_text="Background at the top of every project page. Dark, wide images work best (2400 × 1100 or larger).",
+    )
     closing_heading = models.CharField(
         max_length=160, default="Let's build something that *shows its work.*"
     )

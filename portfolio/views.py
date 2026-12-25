@@ -61,7 +61,13 @@ def project_detail(request, slug):
     return render(
         request,
         "portfolio/project.html",
-        {"profile": SiteProfile.load(), "project": project, "next_project": nxt},
+        {
+            "profile": SiteProfile.load(),
+            "project": project,
+            "next_project": nxt,
+            "more": Project.objects.filter(published=True).exclude(pk=project.pk)
+            .exclude(pk=getattr(nxt, "pk", None)).order_by("-featured", "order")[:8],
+        },
     )
 
 

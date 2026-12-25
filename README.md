@@ -35,7 +35,7 @@ Site: http://127.0.0.1:8000 · Studio: http://127.0.0.1:8000/admin
 
 | To change… | Go to |
 |---|---|
-| Hero name, background image, statement, manifesto, availability, email, links, résumé PDF | **Site profile** |
+| Hero name, home and project-page background images, statement, manifesto, availability, email, phone, links, résumé PDF | **Site profile** |
 | The four big numbers under the manifesto | **Stats** |
 | Projects, their metrics, gallery images, case-study text | **Projects** |
 | Rankings, hackathons, leadership | **Achievements** (tick *Highlight* for the big rows) |

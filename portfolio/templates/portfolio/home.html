@@ -56,7 +56,7 @@
 
     {% for p in featured %}
     <article class="work" data-work>
-      <a class="work__media" href="{{ p.get_absolute_url }}" data-reveal-media tabindex="-1" aria-hidden="true">
+      <a class="work__media" href="{{ p.get_absolute_url }}" data-reveal-media data-tilt tabindex="-1" aria-hidden="true">
         {% if p.cover %}
           <img src="{{ p.cover.url }}" srcset="{{ p.cover|srcset }}" sizes="(max-width: 860px) 100vw, 58vw" alt="" loading="lazy" decoding="async">
         {% else %}
@@ -102,14 +102,13 @@
       {% endfor %}
     </div>
 
-    <ol class="rows" data-rows>
+    <ol class="rows" data-rows data-hover-preview>
       <li class="rows__head mono" aria-hidden="true">
         <span>Year</span><span>Project</span><span>Context</span><span>Stack</span><span></span>
       </li>
       {% for p in archive %}
       <li class="row" data-category="{{ p.category }}">
-        <a class="row__link" href="{{ p.get_absolute_url }}"
-           {% if p.cover %}data-preview-img="{{ p.cover.url }}"{% else %}data-preview-style="{{ p.cover_style }}" data-preview-seed="{{ p.slug }}"{% endif %}>
+        <a class="row__link" href="{{ p.get_absolute_url }}" {% include "portfolio/_preview_attrs.html" %}>
           <span class="row__year mono">{{ p.year }}</span>
           <span class="row__title">{{ p.title }}<span class="row__kicker">{{ p.kicker }}</span></span>
           <span class="row__context">{{ p.context|default:p.get_category_display }}</span>
@@ -120,9 +119,6 @@
       {% endfor %}
     </ol>
     <p class="archive__note mono">New repositories are imported from GitHub in the site's studio — they appear here once published.</p>
-  </div>
-  <div class="preview" data-preview aria-hidden="true">
-    <div class="preview__inner"><img alt="" data-preview-target-img><canvas class="cover" data-preview-target-canvas></canvas></div>
   </div>
 </section>
 

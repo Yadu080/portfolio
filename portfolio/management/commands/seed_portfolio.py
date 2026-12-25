@@ -547,8 +547,10 @@ class Command(BaseCommand):
         for k, v in PROFILE.items():
             setattr(profile, k, v)
         profile.save()
-        if not profile.hero_image and (f := optimised("hero-landscape.webp", max_width=2400)):
+        if not profile.hero_image and (f := optimised("hero-flow.webp", max_width=2400)):
             profile.hero_image.save(f.name, f, save=True)
+        if not profile.case_image and (f := optimised("case-flow.webp", max_width=2400)):
+            profile.case_image.save(f.name, f, save=True)
 
         for i, (value, label, note) in enumerate(STATS):
             Stat.objects.create(value=value, label=label, note=note, order=i)

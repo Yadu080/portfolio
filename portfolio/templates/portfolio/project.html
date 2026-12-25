@@ -6,6 +6,7 @@
 {% block content %}
 <article class="case">
   <header class="case__hero wrap">
+    {% if profile.case_image %}<div class="case__bg" aria-hidden="true"><img src="{{ profile.case_image.url }}" srcset="{{ profile.case_image|srcset:"900,1600" }}" sizes="100vw" alt="" fetchpriority="high" decoding="async" data-hero-bg></div>{% endif %}
     <a class="case__back mono" href="{% url 'home' %}#work">← All work</a>
     <p class="label" data-hero-fade>{{ project.context|default:project.get_category_display }} · {{ project.year }}</p>
     <h1 class="case__title"><span class="hero__line"><span data-split>{{ project.title }}</span></span></h1>
@@ -24,7 +25,7 @@
     </dl>
   </header>
 
-  <figure class="case__cover wrap" data-reveal-media>
+  <figure class="case__cover wrap" data-reveal-media data-tilt>
     {% if project.cover %}
       <img src="{{ project.cover.url }}" srcset="{{ project.cover|srcset }}" sizes="100vw" alt="{{ project.title }} — interface screenshot" decoding="async">
     {% else %}
@@ -66,8 +67,27 @@
   </div>
   {% endif %}
 
+  {% if more %}
+  <section class="more wrap" aria-labelledby="more-title">
+    <h2 class="label" id="more-title">More work</h2>
+    <ol class="more__list" data-hover-preview>
+      {% for p in more %}
+      <li>
+        <a class="more__row" href="{{ p.get_absolute_url }}" {% include "portfolio/_preview_attrs.html" %}>
+          <span class="more__idx mono">{{ forloop.counter|pad2 }}</span>
+          <span class="more__title">{{ p.title }}</span>
+          <span class="more__context">{{ p.context|default:p.get_category_display }}</span>
+          <span class="more__year mono">{{ p.year }}</span>
+          <span class="more__arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
   {% if next_project %}
-  <a class="next" href="{{ next_project.get_absolute_url }}">
+  <a class="next" href="{{ next_project.get_absolute_url }}" data-hover-preview {% with p=next_project %}{% include "portfolio/_preview_attrs.html" %}{% endwith %}>
     <span class="label wrap">Next project</span>
     <span class="next__title wrap">{{ next_project.title }} <span aria-hidden="true">→</span></span>
   </a>
