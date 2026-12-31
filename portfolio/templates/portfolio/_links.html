@@ -1,0 +1,3 @@
+<a class="go" href="{{ p.get_absolute_url }}">Read the case study<span class="sr"> of {{ p.title }}</span></a>
+{% if p.live_url %}<a class="link" href="{{ p.live_url }}" target="_blank" rel="noopener">Live demo<span class="sr"> of {{ p.title }}, opens in a new tab</span></a>{% endif %}
+{% if p.repo_url %}<a class="link" href="{{ p.repo_url }}" target="_blank" rel="noopener">Source code<span class="sr"> of {{ p.title }}, opens in a new tab</span></a>{% endif %}

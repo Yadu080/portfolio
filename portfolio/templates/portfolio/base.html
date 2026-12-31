@@ -1,105 +1,89 @@
 {% load static %}<!doctype html>
-<html lang="en">
+<html lang="en" data-motion="off" data-glass="off">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{% block title %}{{ profile.full_name }} — {{ profile.role }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ profile.meta_description|default:profile.bio }}{% endblock %}">
-  <meta property="og:title" content="{{ profile.full_name }} — {{ profile.role }}">
-  <meta property="og:description" content="{{ profile.meta_description|default:profile.bio }}">
-  <meta name="theme-color" content="#0c0c0a">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0a'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ff4d1a'/%3E%3C/svg%3E">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ profile.full_name }} — {{ profile.role }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ profile.meta_description|default:profile.bio }}{% endblock %}">
+  {% if site_url %}<link rel="canonical" href="{{ site_url }}">
+  <meta property="og:url" content="{{ site_url }}">{% endif %}
+  {% block og_image %}{% endblock %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#08090b">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="{% static 'portfolio/img/monogram.svg' %}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
-  <link rel="stylesheet" href="{% static 'portfolio/css/site.css' %}">
-  <link rel="stylesheet" href="{% static 'portfolio/css/sections.css' %}">
+  <link rel="stylesheet" href="{% static 'portfolio/css/core.css' %}">
+  {% block styles %}{% endblock %}
   <script>
-    document.documentElement.classList.add('js');
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
-    // Never leave content hidden if animation scripts fail to load.
-    setTimeout(function () { if (!window.__siteReady) document.documentElement.classList.remove('motion'); }, 2500);
+    (function (d) {
+      d.classList.add('js');
+      // Effects follow the system settings until the visitor picks a side with the switch.
+      var saved = null; try { saved = localStorage.getItem('effects'); } catch (e) {}
+      var asks = function (q) { return matchMedia('(prefers-reduced-' + q + ': reduce)').matches; };
+      d.dataset.motion = saved || (asks('motion') ? 'off' : 'on');
+      d.dataset.glass = saved === 'on' || !asks('transparency') ? 'on' : 'off';
+      // Type loads without blocking the page. The hero waits for it (briefly) so nothing jumps.
+      d.classList.add('type-pending');
+      window.typeReady = function () { d.classList.remove('type-pending'); };
+      setTimeout(window.typeReady, 1800);
+    })(document.documentElement);
   </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..500&family=Mona+Sans:wdth,wght@75..100,400..650&display=swap" media="print" onload="this.media='all'; Promise.all([document.fonts.load('500 20px &quot;Mona Sans&quot;'), document.fonts.load('400 20px &quot;Mona Sans&quot;')]).then(typeReady, typeReady)">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..500&family=Mona+Sans:wdth,wght@75..100,400..650&display=swap"></noscript>
   {% block head %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
+  {% block backdrop %}{% endblock %}
 
-  <header class="nav" data-nav>
-    <a class="nav__mark" href="{% url 'home' %}" aria-label="{{ profile.full_name }}, home">
-      <span class="nav__dot" aria-hidden="true"></span>
-      <span>{{ profile.full_name }}</span>
+  <header class="bar" data-bar>
+    <a class="mark glass" href="{% url 'home' %}" aria-label="{{ profile.full_name }}, home" data-liquid>
+      {% include "portfolio/_monogram.html" %}
     </a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="{% url 'home' %}#work" data-link>Work</a>
-      <a href="{% url 'home' %}#archive" data-link>Archive</a>
-      <a href="{% url 'home' %}#record" data-link>Record</a>
-      <a href="{% url 'home' %}#contact" data-link>Contact</a>
-    </nav>
-    <div class="nav__meta mono">
-      <span data-clock data-tz="{{ profile.timezone }}">—</span>
-      <span class="nav__sep" aria-hidden="true">/</span>
-      <span>{{ profile.location }}</span>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
-      <span class="sr-only">Menu</span><span class="nav__bars" aria-hidden="true"></span>
-    </button>
-  </header>
-
-  <div class="menu" id="menu" data-menu hidden>
-    <nav aria-label="Mobile">
-      <a href="{% url 'home' %}#work">Work</a>
-      <a href="{% url 'home' %}#archive">Archive</a>
+    <nav class="bar__nav glass" aria-label="Primary" data-liquid data-blur="9" data-sections>
+      <span class="bar__thumb" aria-hidden="true" data-thumb></span>
+      <a href="{% url 'home' %}#work">Projects</a>
+      <a href="{% url 'home' %}#archive">Index</a>
+      <a href="{% url 'home' %}#intro">About</a>
       <a href="{% url 'home' %}#record">Record</a>
+      <a href="{% url 'home' %}#github">GitHub</a>
       <a href="{% url 'home' %}#contact">Contact</a>
     </nav>
-    <div class="menu__foot mono">
-      {% if profile.github_url %}<a href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub ↗</a>{% endif %}
-      {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn ↗</a>{% endif %}
+    <div class="bar__end">
+      <button class="bar__key glass" type="button" data-palette-open data-liquid data-blur="9" aria-haspopup="dialog">
+        <span>Search</span><kbd data-shortcut>Ctrl K</kbd>
+      </button>
+      {% if profile.resume %}<a class="bar__cv glass" href="{{ profile.resume.url }}" download data-liquid>Résumé</a>{% endif %}
     </div>
-  </div>
+  </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="footer">
-    <div class="footer__grid">
-      <p class="footer__bio">{{ profile.bio }}</p>
-      <div>
-        <h2 class="label">Index</h2>
-        <ul class="footer__list">
-          <li><a href="{% url 'home' %}#work">Selected work</a></li>
-          <li><a href="{% url 'home' %}#archive">Archive</a></li>
-          <li><a href="{% url 'home' %}#record">Record</a></li>
-          <li><a href="{% url 'home' %}#contact">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2 class="label">Elsewhere</h2>
-        <ul class="footer__list">
-          {% if profile.github_url %}<li><a href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub ↗</a></li>{% endif %}
-          {% if profile.linkedin_url %}<li><a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn ↗</a></li>{% endif %}
-          {% if profile.phone %}<li><a href="tel:{{ profile.phone|cut:" " }}">{{ profile.phone }}</a></li>{% endif %}
-          {% if profile.twitter_url %}<li><a href="{{ profile.twitter_url }}" target="_blank" rel="noopener">X / Twitter ↗</a></li>{% endif %}
-          {% if profile.resume %}<li><a href="{{ profile.resume.url }}" target="_blank" rel="noopener">Résumé (PDF) ↗</a></li>{% endif %}
-        </ul>
-      </div>
+  <nav class="dock" aria-label="Sections" data-dock>
+    <div class="dock__tabs glass" data-liquid data-blur="11" data-sections>
+      <span class="bar__thumb" aria-hidden="true" data-thumb></span>
+      <a href="{% url 'home' %}#work">Projects</a>
+      <a href="{% url 'home' %}#archive">Index</a>
+      <a href="{% url 'home' %}#intro">About</a>
+      <a href="{% url 'home' %}#contact">Contact</a>
     </div>
-    <div class="footer__base mono">
-      <span>© {% now "Y" %} {{ profile.full_name }}</span>
-      <span>Built with Django, Three.js &amp; GSAP</span>
-      <a href="#main" data-top>Back to top ↑</a>
-    </div>
-  </footer>
+    <button class="dock__search glass" type="button" data-palette-open data-liquid data-blur="11" aria-label="Search and commands" aria-haspopup="dialog">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+  </nav>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="{% static 'portfolio/js/covers.js' %}" defer></script>
-  <script src="{% static 'portfolio/js/site.js' %}" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js" defer></script>
-  <script src="{% static 'portfolio/js/motion-fx.js' %}" defer></script>
+  {% include "portfolio/_palette.html" %}
+  <div class="toast glass" role="status" aria-live="polite" data-toast></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js" integrity="sha384-lFfU+kVPBF9H3h8c1O+KQNuTRX7dilL8RZiy/kxQiYulHvYCHv4z+eba37GD2qTC" crossorigin="anonymous" defer></script>
+  <script type="module" src="{% static 'portfolio/js/main.js' %}"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

@@ -19,6 +19,14 @@ def accent(value: str):
 
 
 @register.filter
+def linked(value: str, url: str):
+    """Escape text, then link *words* to `url` (or leave them plain without one)."""
+    escaped = conditional_escape(value or "")
+    link = f'<a href="{conditional_escape(url)}" target="_blank" rel="noopener">\\1</a>' if url else r"\1"
+    return mark_safe(_EM.sub(link, escaped))
+
+
+@register.filter
 def markdown(value: str):
     # Content is authored by the site owner in the admin; raw HTML is escaped.
     html = md.markdown(
@@ -26,6 +34,45 @@ def markdown(value: str):
         extensions=["extra", "sane_lists", "smarty"],
     )
     return mark_safe(html)
+
+
+@register.filter
+def sections(value: str):
+    """Split a case study on its '## ' headings: [{'title', 'body'}]. Text before the first heading is skipped."""
+    parts = re.split(r"^##\s+(.+)$", value or "", flags=re.M)
+    return [{"title": t.strip(), "body": b.strip()} for t, b in zip(parts[1::2], parts[2::2])]
+
+
+@register.filter
+def breakable(name: str):
+    """Let long_repository-names wrap after their separators instead of mid-word."""
+    return mark_safe(re.sub(r"([_-])", r"\1<wbr>", conditional_escape(name)))
+
+
+@register.filter
+def isoday(value: str):
+    """'2026-12-28T13:22:04+00:00' -> date, for GitHub timestamps kept as text."""
+    from django.utils.dateparse import parse_datetime
+
+    return parse_datetime(value) if value else None
+
+
+@register.simple_tag
+def tone(project):
+    """Inline custom properties for a project's colour field (see portfolio/tone.py)."""
+    from portfolio.tone import of
+
+    t = of(project)
+    return mark_safe(f'data-tone="{t["kind"]}" style="--panel:{t["bg"]};--ink:{t["ink"]};--mute:{t["mute"]};--len:{max(8, len(project.title))}"')
+
+
+@register.simple_tag
+def aspect(field):
+    """'width/height' of an image so the browser can reserve its space."""
+    try:
+        return f"{field.width}/{field.height}"
+    except (OSError, ValueError):
+        return "16/10"
 
 
 @register.filter

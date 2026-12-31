@@ -25,20 +25,20 @@ class SiteProfile(models.Model):
     full_name = models.CharField(max_length=120, default="Yadunandan M Nimbalkar")
     hero_first_line = models.CharField(
         max_length=40, default="Yadunandan",
-        help_text="First line of the giant name in the hero.",
+        help_text="First part of the large name. It is sized to fit automatically.",
     )
     hero_second_line = models.CharField(
         max_length=40, default="Nimbalkar",
-        help_text="Second line of the giant name in the hero.",
+        help_text="Second part of the large name (its own line on phones).",
     )
     role = models.CharField(max_length=120, default="AI / ML Engineer")
     statement = models.CharField(
         max_length=200,
         default="I build AI systems that show their work.",
-        help_text="Hero statement. Wrap words in *asterisks* to set them in italic serif.",
+        help_text="Hero statement. Wrap words in *asterisks* to set them in the accent colour.",
     )
     manifesto = models.TextField(
-        help_text="The large editorial paragraph under the hero. *Asterisks* = italic accent.",
+        help_text="The large paragraph in About. *Asterisks* = accent colour.",
         blank=True,
     )
     bio = models.TextField(blank=True, help_text="Short bio used in the footer and meta tags.")
@@ -64,19 +64,26 @@ class SiteProfile(models.Model):
     github_url = models.URLField(blank=True)
     linkedin_url = models.URLField(blank=True)
     twitter_url = models.URLField(blank=True)
-    resume = models.FileField(upload_to="resume/", blank=True, help_text="PDF shown as 'Résumé'.")
-    portrait = models.ImageField(upload_to="profile/", blank=True)
+    resume = models.FileField(upload_to="resume/", blank=True, help_text="PDF. Once uploaded, a Résumé button appears in the hero, top bar, search and contact section.")
+    portrait = models.ImageField(
+        upload_to="profile/", blank=True, help_text="Optional photo. Shown in About, in place of the lines of text."
+    )
     hero_image = models.ImageField(
         upload_to="profile/", blank=True,
-        help_text="Background behind your name at the top of the site. Dark, wide images work best (2400 × 1400 or larger).",
+        help_text="Optional still picture shown where the live sculpture cannot run (old browsers). Leave empty to use the built-in one.",
     )
     case_image = models.ImageField(
         upload_to="profile/", blank=True,
-        help_text="Background at the top of every project page. Dark, wide images work best (2400 × 1100 or larger).",
+        help_text="Background at the top of every project page. Dark, wide images work best (2400 × 1100 or larger). Optional.",
     )
     closing_heading = models.CharField(
         max_length=160, default="Let's build something that *shows its work.*"
     )
+    footnote = models.CharField(
+        max_length=120, blank=True,
+        help_text="A small, quiet line at the very bottom of the page. Wrap the words to link in *asterisks*.",
+    )
+    footnote_url = models.URLField(blank=True, help_text="Where those words lead.")
     meta_description = models.CharField(max_length=300, blank=True)
 
     class Meta:
@@ -119,6 +126,7 @@ class Project(Orderable):
         ("data", "Data & Decision Systems"),
         ("security", "ML Security"),
         ("fullstack", "Full-stack & Automation"),
+        ("mobile", "Mobile"),
         ("coursework", "Coursework"),
     ]
     COVER_STYLES = [
@@ -156,7 +164,7 @@ class Project(Orderable):
         help_text="Optional. Without one, a generative cover is drawn in the chosen style.",
     )
     cover_style = models.CharField(max_length=20, choices=COVER_STYLES, default="constellation")
-    featured = models.BooleanField(default=False, help_text="Show in 'Selected work'.")
+    featured = models.BooleanField(default=False, help_text="Show in Projects. The first four (by order) are shown large.")
     published = models.BooleanField(default=True)
     # Synced from GitHub
     github_repo = models.CharField(max_length=140, blank=True, help_text="owner/name")
@@ -282,7 +290,7 @@ class SkillGroup(Orderable):
     name = models.CharField(max_length=80)
     skills = models.TextField(help_text="Comma-separated list.")
     in_marquee = models.BooleanField(
-        default=False, help_text="Also scroll these in the large moving type band."
+        default=False, help_text="Set this group larger in the skills section."
     )
 
     class Meta(Orderable.Meta):

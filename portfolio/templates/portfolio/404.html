@@ -1,10 +1,11 @@
 {% extends "portfolio/base.html" %}
-{% block title %}Not found — {{ profile.full_name }}{% endblock %}
+{% load static %}
+{% block title %}Page not found — {{ profile.full_name }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'portfolio/css/project.css' %}">{% endblock %}
 {% block content %}
-<section class="case__hero wrap notfound">
-  <p class="label">Error 404</p>
-  <h1 class="case__title">Nothing <em>here.</em></h1>
-  <p class="case__kicker">That page isn't in the index. The model says so plainly instead of guessing.</p>
-  <a class="btn" href="{% url 'home' %}"><span class="btn__text" data-text="Back to the work">Back to the work</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+<section class="lost">
+  <h1 class="case__title">Out of distribution</h1>
+  <p class="case__kicker">There is no page at this address, and this site would rather say so than guess.</p>
+  <p class="lost__acts"><a class="btn" href="{% url 'home' %}" data-press>Go to the home page</a></p>
 </section>
 {% endblock %}

@@ -1,1 +1,1 @@
-{% if p.cover %}data-preview-img="{{ p.cover|thumb:800 }}"{% else %}data-preview-style="{{ p.cover_style }}" data-preview-seed="{{ p.slug }}"{% endif %} data-preview-label="{{ p.year }} · {{ p.context|default:p.get_category_display }}"
+{% if p.cover %}data-preview-img="{{ p.cover|thumb:800 }}"{% else %}data-preview-style="{{ p.cover_style }}" data-preview-seed="{{ p.slug }}"{% endif %} data-preview-label="{{ p.context|default:p.get_category_display }}"

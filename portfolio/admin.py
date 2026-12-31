@@ -61,7 +61,7 @@ class SiteProfileAdmin(admin.ModelAdmin):
         ("About", {"fields": ["manifesto", "bio", "currently", "location", "timezone"]}),
         ("Availability", {"fields": ["open_to_work", "availability_text"]}),
         ("Links & files", {"fields": ["email", "phone", "github_username", "github_url", "linkedin_url", "twitter_url", "resume", "portrait"]}),
-        ("Closing & SEO", {"fields": ["closing_heading", "meta_description"]}),
+        ("Closing & SEO", {"fields": ["closing_heading", ("footnote", "footnote_url"), "meta_description"]}),
     ]
 
     def has_add_permission(self, request):

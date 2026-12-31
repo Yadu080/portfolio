@@ -1,8 +1,19 @@
 # Yadunandan M Nimbalkar — Portfolio
 
-A Django portfolio with a Three.js "latent space" hero, GSAP scroll motion and an
+A Django portfolio whose centrepiece is a sculpture computed from its own words, with an
 admin "studio" so every word, project, metric, certificate and image can be edited
 without touching code.
+
+**The sculpture.** `portfolio/embedding.py` weighs the words in every project write-up
+(TF-IDF), compares projects by cosine similarity and lays them out in 3D (SMACOF). The
+browser wraps one surface around them, so each swelling is a project and projects that share
+vocabulary grow together. Publish a new project and the form changes. It is drawn as contour
+lines by about 450 lines of hand-written WebGL2, with four arrangements: the raw text, separate
+clusters, a decision surface and the learned representation. Press and hold it to see the words
+it is made of; point at a line to see which project it came from.
+
+**The colours.** Each project sits on a colour taken from its own screenshot
+(`portfolio/tone.py`), adjusted until the text on it is comfortably readable.
 
 **Live:** https://yadu080.github.io/ (GitHub Pages, published from the studio)
 
@@ -35,18 +46,21 @@ Site: http://127.0.0.1:8000 · Studio: http://127.0.0.1:8000/admin
 
 | To change… | Go to |
 |---|---|
-| Hero name, home and project-page background images, statement, manifesto, availability, email, phone, links, résumé PDF | **Site profile** |
-| The four big numbers under the manifesto | **Stats** |
+| Name, statement, About text, photo, availability, email, phone, links, résumé PDF, project-page background | **Site profile** |
+| The numbers in About | **Stats** |
 | Projects, their metrics, gallery images, case-study text | **Projects** |
 | Rankings, hackathons, leadership | **Achievements** (tick *Highlight* for the big rows) |
 | Licences & certifications | **Certifications** |
 | Education and volunteering | **Timeline entries** |
-| Toolkit and the moving type band | **Skill groups** |
+| Skills (each is linked to the projects that mention it) | **Skill groups** |
 
 Tips:
-- Wrap words in `*asterisks*` in the statement, manifesto or closing heading to set them in the orange italic serif.
+- Wrap words in `*asterisks*` in the statement, manifesto or closing heading to set them in the accent colour.
+- Upload a **résumé PDF** in Site profile and a Résumé button appears in the hero, top bar, search and contact section.
 - Case studies accept Markdown (`## Heading`, `**bold**`, `- lists`, links).
-- **Featured** puts a project in *Selected work*; **Order** controls position (lower = earlier).
+- **Featured** puts a project near the top; the first four by **Order** each get a full screen.
+- An achievement whose headline is a ranking ("Rank 652", "Top 20") and whose title says "of 32,000+ teams" is drawn as a crowd, one dot per team.
+- **Footnote** in Site profile is a small line at the very bottom of the page.
 - No cover image? Pick a **Cover style** and the site draws a unique generative cover for it.
 
 ### Adding new GitHub projects
@@ -65,15 +79,40 @@ raise GitHub's anonymous rate limit (optional).
 - Content lives in SQLite and uploads in `media/`. Mount a persistent disk and point
   `DJANGO_DB_PATH` and `DJANGO_MEDIA_ROOT` at it so edits survive redeploys.
 
+## The GitHub section
+
+The page ships with a saved copy of your public repositories and contribution calendar, so
+nothing depends on GitHub being up and no token reaches the browser. **Publish** refreshes it
+(or run `python manage.py sync_github`). When a visitor reaches the section, one anonymous
+request updates the listed repositories; if GitHub is unreachable or rate-limited the saved
+copy stays and the page says so. Hide a repository by adding its name to
+`GITHUB_HIDDEN_REPOS` in `config/settings.py`.
+
+## Effects and accessibility
+
+Motion and glass follow the visitor's system settings (*Reduce motion*, *Reduce
+transparency*). The **Effects** switch in the footer and the command palette (Ctrl/Cmd+K)
+overrides both. Without WebGL or JavaScript the sculpture becomes a still image and all
+content stays readable.
+
 ## Structure
 
 ```
 config/                 settings, urls
 portfolio/models.py     everything editable
 portfolio/admin.py      the studio, incl. GitHub import
-portfolio/management/commands/seed_portfolio.py   initial content
-portfolio/templates/portfolio/   home, case study, 404
-portfolio/static/portfolio/css/  site.css (tokens, hero, work) + sections.css
-portfolio/static/portfolio/js/   latent.js (3D hero), site.js (motion), covers.js (generative covers)
-seed_media/             original screenshots from the repos
+portfolio/embedding.py  project text -> 3D positions
+portfolio/tone.py       a colour field for each project, from its screenshot
+portfolio/github.py     GitHub import, refresh and the public snapshot
+portfolio/publish.py    static build and push to GitHub Pages
+portfolio/templates/portfolio/   home, case study, 404 and shared parts
+portfolio/static/portfolio/css/  core.css (tokens, glass, navigation), home.css, project.css
+portfolio/static/portfolio/js/   main.js starts everything; sculpture*.js, glass.js, palette.js,
+                                 stack.js, places.js, index.js, hub.js, nav.js,
+                                 peek.js, covers.js, env.js
+scripts/render_stills.py         re-renders the fallback image, link preview and page background
+seed_media/                      original screenshots
 ```
+
+The only front-end dependency is [Motion](https://motion.dev), for springs. It loads from a CDN
+with an integrity hash; if it fails, the site works without animation.

@@ -1,0 +1,6 @@
+<footer class="foot">
+  <span>© {% now "Y" %} {{ profile.full_name }}</span>
+  <button class="text-btn" type="button" data-effects aria-pressed="false">Effects: <span data-effects-word>reduced</span></button>
+  <a class="link" href="#main" data-top>Back to top</a>
+</footer>
+{% if profile.footnote and home_page %}<p class="footnote">{{ profile.footnote|linked:profile.footnote_url }}</p>{% endif %}

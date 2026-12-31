@@ -14,7 +14,7 @@ from django.conf import settings
 from django.contrib.staticfiles import finders
 from django.test import RequestFactory
 
-from . import views
+from . import github, views
 from .models import Project, SiteProfile
 
 SITE_REPO_DIR = Path(settings.BASE_DIR) / ".site-repo"
@@ -99,6 +99,11 @@ def publish() -> str:
         if child.name in (".git", "CNAME"):
             continue
         shutil.rmtree(child) if child.is_dir() else child.unlink()
+
+    try:  # fresh GitHub section; an outage or rate limit must not block publishing
+        github.save_snapshot(SiteProfile.load().github_username)
+    except github.GitHubError:
+        pass
 
     pages = build_site(SITE_REPO_DIR)
     _git("add", "-A")

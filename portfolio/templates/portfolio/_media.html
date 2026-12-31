@@ -1,0 +1,9 @@
+{# A project's pictures: cover plus gallery, or a drawn cover. `p`, `sizes`, optional `eager`. #}
+{% if p.cover %}
+<div class="shots" data-shots style="--ratio: {% aspect p.cover %}">
+  <img class="shots__img is-on" src="{{ p.cover.url }}" srcset="{{ p.cover|srcset:"640,1000,1500" }}" sizes="{{ sizes }}" width="{{ p.cover.width }}" height="{{ p.cover.height }}" alt="{{ p.title }}: main screen" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+  {% if shots %}{% for img in p.images.all|slice:":3" %}<img class="shots__img" src="{{ img.image.url }}" srcset="{{ img.image|srcset:"640,1000,1500" }}" sizes="{{ sizes }}" width="{{ img.image.width }}" height="{{ img.image.height }}" alt="{{ img.caption|default:p.title }}" loading="lazy" decoding="async">{% endfor %}{% endif %}
+</div>
+{% else %}
+<canvas class="cover" data-cover="{{ p.cover_style }}" data-seed="{{ p.slug }}" role="img" aria-label="Drawn cover for {{ p.title }}"></canvas>
+{% endif %}

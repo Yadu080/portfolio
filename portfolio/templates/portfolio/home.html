@@ -1,252 +1,240 @@
 {% extends "portfolio/base.html" %}
 {% load static %}
-{% block body_class %}is-home{% endblock %}
+{% block body_class %}home{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'portfolio/css/home.css' %}">{% endblock %}
+{% block og_image %}{% if site_url %}<meta property="og:image" content="{{ site_url }}{% static 'portfolio/img/card.jpg' %}">{% endif %}{% endblock %}
+{% block head %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"{{ profile.full_name|escapejs }}","jobTitle":"{{ profile.role|escapejs }}","description":"{{ profile.bio|escapejs }}"{% if site_url %},"url":"{{ site_url|escapejs }}"{% endif %},"sameAs":["{{ profile.github_url|escapejs }}"{% if profile.linkedin_url %},"{{ profile.linkedin_url|escapejs }}"{% endif %}{% if profile.twitter_url %},"{{ profile.twitter_url|escapejs }}"{% endif %}]}</script>
+<link rel="modulepreload" href="{% static 'portfolio/js/sculpture.js' %}">
+<link rel="modulepreload" href="{% static 'portfolio/js/sculpture-shape.js' %}">
+{% endblock %}
+{% block backdrop %}
+<canvas class="sculpture" data-sculpture data-worker="{% static 'portfolio/js/sculpture-shape.js' %}" aria-hidden="true"></canvas>
+{% endblock %}
 
 {% block content %}
-{# ================================================================ HERO #}
-<section class="hero" aria-labelledby="hero-name">
-  {% if profile.hero_image %}<div class="hero__bg" aria-hidden="true"><img src="{{ profile.hero_image.url }}" srcset="{{ profile.hero_image|srcset:"900,1600" }}" sizes="100vw" alt="" fetchpriority="high" decoding="async" data-hero-bg></div>{% endif %}
-  <canvas class="hero__canvas" data-latent aria-hidden="true"></canvas>
-  <div class="hero__labels" data-latent-labels aria-hidden="true"></div>
-
-  <div class="hero__top wrap">
-    <p class="label hero__kicker" data-hero-fade>{{ profile.role }} — Portfolio {% now "Y" %}</p>
-    <p class="hero__statement" data-hero-fade>{{ profile.statement|accent }}</p>
+<div class="layers" data-stack>
+{# ---------------------------------------------------------------- hero #}
+<section class="hero" aria-labelledby="name" data-layer>
+  <div class="hero__stage" data-stage="hero" data-form="representation">
+    <img class="still" src="{% if profile.hero_image %}{{ profile.hero_image.url }}{% else %}{% static 'portfolio/img/sculpture.webp' %}{% endif %}" alt="" width="1200" height="1200" loading="lazy" decoding="async" data-still>
   </div>
+  <a class="tag glass" href="#work" data-sculpture-label data-liquid hidden></a>
 
-  <div class="hero__bottom wrap">
-    <h1 class="hero__name" id="hero-name" aria-label="{{ profile.full_name }}">
-      <span class="hero__line" aria-hidden="true"><span data-split>{{ profile.hero_first_line }}</span></span>
-      <span class="hero__line hero__line--offset" aria-hidden="true"><span class="hero__initial">M.</span><span data-split>{{ profile.hero_second_line }}</span></span>
-    </h1>
-    <dl class="hero__meta" data-hero-fade>
-      <div><dt class="label">Currently</dt><dd>{{ profile.currently }}</dd></div>
-      <div><dt class="label">Status</dt><dd>{% if profile.open_to_work %}<span class="pulse" aria-hidden="true"></span>{% endif %}{{ profile.availability_text }}</dd></div>
-      {% if featured %}<div class="hero__flagship"><dt class="label">Start with</dt><dd><ol>{% for p in featured|slice:":4" %}<li><a href="{{ p.get_absolute_url }}"><span class="mono">{{ forloop.counter|pad2 }}</span>{{ p.title }}<span class="hero__flagship-arrow" aria-hidden="true">→</span></a></li>{% endfor %}</ol></dd></div>{% endif %}
-    </dl>
-  </div>
-  <a class="hero__scroll mono" href="#intro" aria-label="Scroll to introduction"><span>Scroll</span><span class="hero__scroll-line" aria-hidden="true"></span></a>
-</section>
+  <h1 class="name" id="name" aria-label="{{ profile.full_name }}" data-name data-sculpture-mask>
+    <span class="name__line" aria-hidden="true">{% for c in profile.hero_first_line %}<span class="name__c" style="--i:{{ forloop.counter0 }}">{{ c }}</span>{% endfor %}</span>
+    <span class="name__line" aria-hidden="true">{% if middle_name %}<span class="name__mid"><span class="name__c" style="--i:10">{{ middle_name }}</span></span>{% endif %}{% for c in profile.hero_second_line %}<span class="name__c" style="--i:{{ forloop.counter0|add:11 }}">{{ c }}</span>{% endfor %}</span>
+  </h1>
 
-{# ================================================================ INTRO #}
-<section class="intro wrap" id="intro" aria-labelledby="intro-title">
-  <div class="intro__head">
-    <h2 class="label" id="intro-title"><span class="idx">01</span> About</h2>
-  </div>
-  <p class="intro__text" data-words>{{ profile.manifesto|accent }}</p>
-  <dl class="stats">
-    {% for s in stats %}
-      <div class="stat" data-reveal>
-        <dt class="stat__label">{{ s.label }}</dt>
-        <dd class="stat__value" data-count="{{ s.value }}">{{ s.value }}</dd>
-        {% if s.note %}<dd class="stat__note mono">{{ s.note }}</dd>{% endif %}
-      </div>
-    {% endfor %}
-  </dl>
-</section>
-
-{# ================================================================ WORK #}
-<section class="work-section" id="work" aria-labelledby="work-title">
-  <div class="wrap">
-    <header class="section-head">
-      <h2 class="label"><span class="idx">02</span> Selected work</h2>
-      <p class="section-head__title" id="work-title">Systems that <em>show their work</em></p>
-      <p class="section-head__count mono">({{ featured|length|pad2 }})</p>
-    </header>
-
-    {% for p in featured %}
-    <article class="work" data-work>
-      <a class="work__media" href="{{ p.get_absolute_url }}" data-reveal-media data-tilt tabindex="-1" aria-hidden="true">
-        {% if p.cover %}
-          <img src="{{ p.cover.url }}" srcset="{{ p.cover|srcset }}" sizes="(max-width: 860px) 100vw, 58vw" alt="" loading="lazy" decoding="async">
-        {% else %}
-          <canvas class="cover" data-cover="{{ p.cover_style }}" data-seed="{{ p.slug }}" data-label="{{ p.title }}"></canvas>
-        {% endif %}
-      </a>
-      <div class="work__body">
-        <p class="work__meta mono"><span>{{ forloop.counter|pad2 }}</span><span>{{ p.context|default:p.get_category_display }}</span><span>{{ p.year }}</span></p>
-        <h3 class="work__title"><a href="{{ p.get_absolute_url }}">{{ p.title }}</a></h3>
-        <p class="work__kicker">{{ p.kicker }}</p>
-        {% if p.metrics.all %}
-        <dl class="metrics">
-          {% for m in p.metrics.all|slice:":3" %}
-            <div><dt class="metrics__label">{{ m.label }}</dt><dd class="metrics__value">{{ m.value }}</dd></div>
-          {% endfor %}
-        </dl>
-        {% endif %}
-        <p class="work__stack mono">{{ p.stack_list|join:" / " }}</p>
-        <div class="work__links">
-          <a class="btn" href="{{ p.get_absolute_url }}"><span class="btn__text" data-text="Read case study">Read case study</span><span class="btn__arrow" aria-hidden="true">→</span></a>
-          {% if p.live_url %}<a class="link" href="{{ p.live_url }}" target="_blank" rel="noopener">Live ↗</a>{% endif %}
-          {% if p.repo_url %}<a class="link" href="{{ p.repo_url }}" target="_blank" rel="noopener">Code ↗</a>{% endif %}
-        </div>
-      </div>
-    </article>
-    {% endfor %}
-  </div>
-</section>
-
-{# ================================================================ ARCHIVE #}
-<section class="archive" id="archive" aria-labelledby="archive-title">
-  <div class="wrap">
-    <header class="section-head section-head--dark">
-      <h2 class="label"><span class="idx">03</span> Archive</h2>
-      <p class="section-head__title" id="archive-title">Everything, <em>indexed</em></p>
-      <p class="section-head__count mono">(<span data-archive-count>{{ archive|length|pad2 }}</span>)</p>
-    </header>
-
-    <div class="filters" role="group" aria-label="Filter projects by category">
-      <button type="button" class="filter" aria-pressed="true" data-filter="all">All <sup>{{ archive|length }}</sup></button>
-      {% for key, label in categories %}
-        <button type="button" class="filter" aria-pressed="false" data-filter="{{ key }}">{{ label }}</button>
-      {% endfor %}
+  <div class="hero__intro">
+    <p class="hero__statement">{{ profile.statement|accent }}</p>
+    <p class="hero__who" data-sculpture-mask>{{ profile.currently }}. {{ profile.availability_text }}.</p>
+    <div class="hero__acts">
+      <a class="btn" href="#work" data-press>View projects</a>
+      {% if profile.resume %}<a class="btn btn--glass glass" href="{{ profile.resume.url }}" download data-press data-liquid>Résumé</a>{% elif profile.email %}<a class="btn btn--glass glass" href="mailto:{{ profile.email }}" data-press data-liquid>Email me</a>{% endif %}
     </div>
+    <p class="hero__links">
+      {% if profile.github_url %}<a class="link" href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+      {% if profile.linkedin_url %}<a class="link" href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+      {% if profile.twitter_url %}<a class="link" href="{{ profile.twitter_url }}" target="_blank" rel="noopener">X</a>{% endif %}
+    </p>
+    <p class="hero__calm" data-calm hidden>Motion and glass are reduced to match your system settings. <button type="button" data-effects-on>Turn them on here</button></p>
+  </div>
 
-    <ol class="rows" data-rows data-hover-preview>
-      <li class="rows__head mono" aria-hidden="true">
-        <span>Year</span><span>Project</span><span>Context</span><span>Stack</span><span></span>
-      </li>
+  <div class="states" data-states hidden>
+    <p class="states__note" data-states-note data-sculpture-mask></p>
+    <div class="states__switch glass" role="radiogroup" aria-label="How the sculpture is arranged" data-liquid data-blur="1.5">
+      <span class="states__thumb" aria-hidden="true" data-thumb></span>
+      <button type="button" role="radio" aria-checked="false" data-state="raw" data-note="{{ embedding.words }} words: every project write-up on this site, set line by line. Point at a line to see whose it is.">Raw data</button>
+      <button type="button" role="radio" aria-checked="false" data-state="clusters" data-note="Each project wound up on its own, sized by how much I had to say about it.">Clusters</button>
+      <button type="button" role="radio" aria-checked="false" data-state="boundary" data-note="One surface separating two kinds of work. Blue: data, ML, health and security. Pale: everything built on top.">Boundary</button>
+      <button type="button" role="radio" aria-checked="true" data-state="representation" data-note="Made from my project write-ups. Every swelling is a project, and those that share vocabulary grow together. Press and hold to see the words inside.">Representation</button>
+    </div>
+  </div>
+</section>
+
+{# ---------------------------------------------------------------- projects #}
+<section class="work" id="work" aria-labelledby="work-title">
+  <h2 class="sr" id="work-title">Projects</h2>
+  {% for p in leads %}
+  <article class="panel" {% tone p %} data-layer>
+    <div class="panel__in">
+      <h3 class="panel__title" style="view-transition-name: t-{{ p.slug }}"><a href="{{ p.get_absolute_url }}">{{ p.title }}</a></h3>
+      <div class="panel__text">
+        <p class="panel__kicker">{{ p.kicker }}</p>
+        <p class="panel__summary">{{ p.summary }}</p>
+        {% if p.metrics.all %}<dl class="panel__facts">{% for m in p.metrics.all|slice:":3" %}<div><dt>{{ m.label }}</dt><dd>{{ m.value }}</dd></div>{% endfor %}</dl>{% endif %}
+        <p class="panel__acts">{% include "portfolio/_links.html" %}</p>
+      </div>
+      <a class="panel__media" href="{{ p.get_absolute_url }}" tabindex="-1" aria-hidden="true">{% include "portfolio/_media.html" with sizes="(max-width: 860px) 100vw, 62vw" shots=1 %}</a>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+</div>
+
+{% if also %}
+<section class="also solid" aria-label="More projects">
+  {% for p in also %}
+  <article class="also__item" {% tone p %}>
+    <a class="also__media" href="{{ p.get_absolute_url }}" tabindex="-1" aria-hidden="true" data-unmask>{% include "portfolio/_media.html" with sizes="(max-width: 860px) 100vw, 45vw" shots=0 %}</a>
+    <h3 class="also__title" style="view-transition-name: t-{{ p.slug }}"><a href="{{ p.get_absolute_url }}">{{ p.title }}</a></h3>
+    <p class="also__kicker">{{ p.kicker }}</p>
+    {% if p.context %}<p class="also__where">{{ p.context }}</p>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+
+{# ---------------------------------------------------------------- index: skills and projects read against each other #}
+<section class="index" id="archive" aria-labelledby="index-title" data-index>
+  <div class="index__stage" data-stage="index" data-form="representation" data-zoom="0.92" data-under>
+    <p class="index__says" data-index-says aria-live="polite"></p>
+  </div>
+  <div class="index__main">
+    <h2 class="title title--mid" id="index-title" data-rise>Everything I have built, and what I built it with</h2>
+    <p class="index__hint">Pick a skill to see the projects behind it. The quieter ones come from coursework or certifications.</p>
+
+    <dl class="tools" id="skills" data-tools>
+      {% for g in skills %}
+      <div class="tools__group{% if g.core %} is-core{% endif %}">
+        <dt>{{ g.name }}</dt>
+        <dd>{% for s in g.skills %}{% if s.projects %}<button type="button" class="skill" aria-pressed="false" data-skill="{% for p in s.projects %}{{ p.slug }} {% endfor %}">{{ s.name }}<sup>{{ s.projects|length }}</sup></button>{% else %}<span class="skill skill--plain">{{ s.name }}</span>{% endif %}{% if not forloop.last %} {% endif %}{% endfor %}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+
+    <div class="filters" role="group" aria-label="Filter by field" data-filters>
+      <button type="button" aria-pressed="true" data-filter="all">All {{ archive|length }}</button>
+      {% for key, label in categories %}<button type="button" aria-pressed="false" data-filter="{{ key }}">{{ label }}</button>{% endfor %}
+    </div>
+    <ol class="rows rows--tight" data-rows>
       {% for p in archive %}
-      <li class="row" data-category="{{ p.category }}">
+      <li class="row" data-slug="{{ p.slug }}" data-category="{{ p.category }}" {% tone p %}>
         <a class="row__link" href="{{ p.get_absolute_url }}" {% include "portfolio/_preview_attrs.html" %}>
-          <span class="row__year mono">{{ p.year }}</span>
-          <span class="row__title">{{ p.title }}<span class="row__kicker">{{ p.kicker }}</span></span>
-          <span class="row__context">{{ p.context|default:p.get_category_display }}</span>
-          <span class="row__stack mono">{{ p.stack_list|slice:":3"|join:" · " }}</span>
-          <span class="row__arrow" aria-hidden="true">→</span>
+          <span class="row__title">{{ p.title }}</span>
+          <span class="row__kicker">{{ p.kicker }}</span>
+          <span class="row__meta">{{ p.year }}</span>
         </a>
       </li>
       {% endfor %}
     </ol>
-    <p class="archive__note mono">New repositories are imported from GitHub in the site's studio — they appear here once published.</p>
   </div>
 </section>
 
-{# ================================================================ RECORD #}
-<section class="record" id="record" aria-labelledby="record-title">
-  <div class="wrap record__grid">
-    <aside class="record__aside">
-      <div class="record__sticky">
-        <h2 class="label"><span class="idx">04</span> Record</h2>
-        <p class="record__title" id="record-title">Rankings, <em>credentials</em> &amp; the road so far</p>
-        <ul class="record__nav mono">
-          <li><a href="#honours">Honours</a></li>
-          <li><a href="#events">Hackathons</a></li>
-          <li><a href="#certs">Certifications · {{ certifications|length }}</a></li>
-          <li><a href="#education">Education</a></li>
-        </ul>
+{# ---------------------------------------------------------------- about #}
+<section class="about" id="intro" aria-labelledby="about-title">
+  <h2 class="sr" id="about-title">About</h2>
+  {% if profile.portrait %}<img class="about__photo" src="{{ profile.portrait.url }}" srcset="{{ profile.portrait|srcset:"480,900" }}" sizes="(max-width: 860px) 60vw, 30vw" alt="{{ profile.full_name }}" loading="lazy" decoding="async" data-unmask>
+  {% else %}<div class="about__stage" data-stage="about" data-form="raw" data-zoom="1.1"></div>{% endif %}
+  <div class="about__body">
+    <p class="about__text">{{ profile.manifesto|accent }}</p>
+    {% if stats %}<p class="about__stats">{% for s in stats %}<span><b>{{ s.value }}</b> {{ s.label }}{% if s.note %}<i>{{ s.note }}</i>{% endif %}</span> {% endfor %}</p>{% endif %}
+    <dl class="about__facts">
+      {% for e in education|slice:":1" %}<div><dt>Studying</dt><dd>{{ e.title }}, {{ e.organization }}, {{ e.period }}</dd></div>{% endfor %}
+      <div><dt>Based in</dt><dd>{{ profile.location }}, where it is <time data-clock data-tz="{{ profile.timezone }}">now</time></dd></div>
+      {% if profile.open_to_work %}<div><dt>Looking for</dt><dd>{{ profile.availability_text }}{% if profile.resume %}. <a class="link" href="{{ profile.resume.url }}" download>Take my résumé</a>{% endif %}</dd></div>{% endif %}
+    </dl>
+  </div>
+</section>
+
+{# ---------------------------------------------------------------- record #}
+<section class="record solid" id="record" aria-labelledby="record-title">
+  <h2 class="sr" id="record-title">Record</h2>
+  <div id="honours">
+    {% for a in placed %}
+    <article class="place" data-place data-rank="{{ a.rank }}" data-of="{{ a.field }}">
+      <h3 class="place__big" data-rise>{{ a.item.headline }}</h3>
+      <div class="place__text">
+        <p class="place__of">{{ a.item.title }}</p>
+        {% if a.item.description %}<p class="place__more">{{ a.item.description }}</p>{% endif %}
+        {% if a.item.project and a.item.project.published %}<a class="link" href="{{ a.item.project.get_absolute_url }}">See {{ a.item.project.title }}</a>{% endif %}
       </div>
-    </aside>
+      <figure class="place__field"><canvas data-place-field role="img" aria-label="{{ a.field|intcomma }} dots, one for each team, with number {{ a.rank|intcomma }} marked"></canvas><figcaption>Every dot is a team. The bright one is mine.</figcaption></figure>
+    </article>
+    {% endfor %}
+    <div class="honours">
+      {% for a in honours %}
+      <article class="honour">
+        <p class="honour__big">{{ a.headline|default:a.year }}</p>
+        <h3>{{ a.title }}</h3>
+        <p class="honour__org">{{ a.organization }}, {{ a.year }}</p>
+        {% if a.description %}<p>{{ a.description }}</p>{% endif %}
+        {% if a.project and a.project.published %}<a class="link" href="{{ a.project.get_absolute_url }}">See {{ a.project.title }}</a>{% elif a.link %}<a class="link" href="{{ a.link }}" target="_blank" rel="noopener">More about it</a>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
 
-    <div class="record__main">
-      <div class="honours" id="honours">
-        {% for a in highlights %}
-        <article class="honour" data-reveal>
-          <p class="honour__big">{{ a.headline|default:a.year }}</p>
-          <div class="honour__text">
-            <h3>{{ a.title }}</h3>
-            <p class="honour__org mono">{{ a.organization }} · {{ a.year }}</p>
-            {% if a.description %}<p>{{ a.description }}</p>{% endif %}
-            {% if a.project and a.project.published %}<a class="link" href="{{ a.project.get_absolute_url }}">{{ a.project.title }} →</a>{% endif %}
-          </div>
-        </article>
-        {% endfor %}
-      </div>
-
-      <h3 class="ledger-title label" id="events">Hackathons, papers &amp; programs</h3>
-      <ul class="ledger">
-        {% for a in achievements %}
-        <li class="ledger__row" data-reveal>
-          <span class="ledger__year mono">{{ a.year }}</span>
-          <span class="ledger__main">{{ a.title }}<span class="ledger__sub">{{ a.organization }}</span></span>
-          <span class="ledger__end">{% if a.project and a.project.published %}<a class="link" href="{{ a.project.get_absolute_url }}">Project →</a>{% elif a.link %}<a class="link" href="{{ a.link }}" target="_blank" rel="noopener">Link ↗</a>{% endif %}</span>
-        </li>
-        {% endfor %}
-      </ul>
-
-      <h3 class="ledger-title label" id="certs">Licences &amp; certifications</h3>
-      <ul class="ledger ledger--certs">
-        {% for c in certifications %}
-        <li class="ledger__row" data-reveal>
-          <span class="ledger__year mono">{{ c.issued|date:"M Y" }}</span>
-          <span class="ledger__main">{{ c.title }}<span class="ledger__sub">{{ c.issuer }}{% if c.skills %} — {{ c.skills }}{% endif %}</span></span>
-          <span class="ledger__end">{% if c.credential_url %}<a class="link" href="{{ c.credential_url }}" target="_blank" rel="noopener">Verify ↗</a>{% endif %}</span>
-        </li>
-        {% endfor %}
-      </ul>
-
-      <h3 class="ledger-title label" id="education">Education &amp; service</h3>
-      <ol class="timeline">
-        {% for e in education %}
-        <li class="timeline__item" data-reveal>
-          <span class="timeline__period mono">{{ e.period }}</span>
-          <div>
-            <h4>{{ e.title }}</h4>
-            <p class="timeline__org">{{ e.organization }}{% if e.detail %} · <strong>{{ e.detail }}</strong>{% endif %}</p>
-            {% if e.description %}<p class="timeline__desc">{{ e.description }}</p>{% endif %}
-          </div>
-        </li>
-        {% endfor %}
-        {% for e in experience %}
-        <li class="timeline__item" data-reveal>
-          <span class="timeline__period mono">{{ e.period }}</span>
-          <div>
-            <h4>{{ e.title }} <span class="tag mono">{{ e.get_kind_display }}</span></h4>
-            <p class="timeline__org">{{ e.organization }}{% if e.detail %} · {{ e.detail }}{% endif %}</p>
-            {% if e.description %}<p class="timeline__desc">{{ e.description }}</p>{% endif %}
-          </div>
-        </li>
-        {% endfor %}
+  <div class="ledgers">
+    <div id="education">
+      <h3 class="ledgers__title">Education and service</h3>
+      <ol class="path">
+        {% for e in education %}<li><h4>{{ e.title }}</h4><p>{{ e.organization }}{% if e.detail %}, <b>{{ e.detail }}</b>{% endif %}</p>{% if e.description %}<p class="path__more">{{ e.description }}</p>{% endif %}<span class="path__when">{{ e.period }}</span></li>{% endfor %}
+        {% for e in experience %}<li><h4>{{ e.title }}</h4><p>{{ e.organization }}{% if e.detail %}, {{ e.detail }}{% endif %}</p>{% if e.description %}<p class="path__more">{{ e.description }}</p>{% endif %}<span class="path__when">{{ e.period }}</span></li>{% endfor %}
       </ol>
     </div>
+    <div>
+      <div id="events">
+        <h3 class="ledgers__title">Hackathons and programs</h3>
+        <ul class="ledger">{% for a in achievements %}<li><span class="ledger__what">{% if a.project and a.project.published %}<a href="{{ a.project.get_absolute_url }}">{{ a.title }}</a>{% elif a.link %}<a href="{{ a.link }}" target="_blank" rel="noopener">{{ a.title }}</a>{% else %}{{ a.title }}{% endif %}</span><span class="ledger__when">{{ a.year }}</span></li>{% endfor %}</ul>
+      </div>
+      <div id="certs">
+        <h3 class="ledgers__title">Certifications</h3>
+        <ul class="ledger">{% for c in certifications %}<li><span class="ledger__what">{% if c.credential_url %}<a href="{{ c.credential_url }}" target="_blank" rel="noopener">{{ c.title }}<span class="sr"> (verify, opens in a new tab)</span></a>{% else %}{{ c.title }}{% endif %} <small>{{ c.issuer }}</small></span><span class="ledger__when">{{ c.issued|date:"M Y" }}</span></li>{% endfor %}</ul>
+      </div>
+    </div>
   </div>
 </section>
 
-{# ================================================================ TOOLKIT #}
-<section class="toolkit" aria-labelledby="toolkit-title">
-  {% if marquee %}
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      {% for i in "12" %}<span class="marquee__group">{% for s in marquee %}<span>{{ s }}</span><span class="marquee__dot">●</span>{% endfor %}</span>{% endfor %}
-    </div>
+{# ---------------------------------------------------------------- github #}
+{% if github %}
+<section class="hub solid" id="github" aria-labelledby="hub-title" data-hub data-user="{{ github.username }}" data-fetched="{{ github.fetched }}">
+  <div class="hub__head">
+    <h2 class="title title--mid" id="hub-title" data-rise>A year on GitHub</h2>
+    <p class="hub__sum">{{ github.total }} contributions, one bar for each week. <span data-year-cap></span></p>
   </div>
-  {% endif %}
-  <div class="wrap toolkit__grid">
-    <h2 class="label" id="toolkit-title"><span class="idx">05</span> Toolkit</h2>
-    {% for g in skill_groups %}
-    <div class="toolkit__group" data-reveal>
-      <h3>{{ g.name }}</h3>
-      <ul>{% for s in g.skill_list %}<li>{{ s }}</li>{% endfor %}</ul>
-    </div>
-    {% endfor %}
+  {% if github.weeks %}<div class="year__bars" data-year-bars role="img" aria-label="Contributions per week over the last year: {{ github.total }} in total">{% for d in github.weeks %}<i style="--h:{{ d.h }}" data-d="{{ d.date }}" data-n="{{ d.count }}"></i>{% endfor %}</div>{% endif %}
+  <div class="langs" role="group" aria-label="Filter repositories by language" data-langs>
+    <button type="button" class="langs__all" aria-pressed="true" data-lang="">All {{ github.repos|length }} repositories</button>
+    {% for l in github.languages %}<button type="button" aria-pressed="false" data-lang="{{ l.name }}" style="--n:{{ l.count }}">{{ l.name }} <sup>{{ l.count }}</sup></button>{% endfor %}
   </div>
-</section>
-
-{# ================================================================ CONTACT #}
-<section class="contact" id="contact" aria-labelledby="contact-title">
-  <div class="wrap">
-    <h2 class="label"><span class="idx">06</span> Contact</h2>
-    <p class="contact__title" id="contact-title" data-words>{{ profile.closing_heading|accent }}</p>
-    <div class="contact__row">
-      {% if profile.email %}
-      <a class="contact__mail" href="mailto:{{ profile.email }}" data-magnetic>
-        <span>{{ profile.email }}</span><span class="contact__mail-arrow" aria-hidden="true">↗</span>
+  <ul class="repos" data-repos>
+    {% for r in github.repos %}
+    <li class="repo" data-lang="{{ r.language }}"{% if forloop.counter > 6 %} hidden{% endif %}>
+      <a href="{{ r.url }}" target="_blank" rel="noopener">
+        <span class="repo__name">{{ r.name|breakable }}</span>
+        <span class="repo__about">{{ r.about }}</span>
+        <span class="repo__meta">{{ r.language }}{% if r.stars %} · {{ r.stars }} star{{ r.stars|pluralize }}{% endif %}{% if r.forks %} · {{ r.forks }} fork{{ r.forks|pluralize }}{% endif %}</span>
+        <span class="repo__when">{% if r.pushed %}<time datetime="{{ r.pushed }}">{{ r.pushed|isoday|date:"j M Y" }}</time>{% endif %}</span>
       </a>
-      {% endif %}
-      <ul class="contact__links mono">
-        {% if profile.phone %}<li><a href="tel:{{ profile.phone|cut:" " }}">{{ profile.phone }}</a></li>{% endif %}
-        {% if profile.linkedin_url %}<li><a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn ↗</a></li>{% endif %}
-        {% if profile.github_url %}<li><a href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub ↗</a></li>{% endif %}
-        {% if profile.resume %}<li><a href="{{ profile.resume.url }}" target="_blank" rel="noopener">Résumé ↗</a></li>{% endif %}
-      </ul>
-    </div>
-  </div>
+    </li>
+    {% endfor %}
+  </ul>
+  <div class="hub__foot"><button class="text-btn" type="button" data-repos-more>Show all repositories</button><p class="hub__state" role="status" aria-live="polite" data-hub-state>Saved copy from {{ github.fetched|isoday|date:"j M Y" }}.</p></div>
 </section>
+{% endif %}
 
-{{ categories|json_script:"latent-clusters" }}
-{% endblock %}
-
-{% block scripts %}
-<script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
-<script type="module" src="{% static 'portfolio/js/latent.js' %}"></script>
+{# ---------------------------------------------------------------- contact #}
+<section class="end" id="contact" aria-labelledby="end-title">
+  <div class="end__stage" data-stage="contact" data-form="representation"></div>
+  <h2 class="end__title" id="end-title" data-sculpture-mask>{{ profile.closing_heading|accent }}</h2>
+  <div class="end__ways" data-sculpture-mask>
+    {% if profile.email %}
+    <div class="mail">
+      <a class="mail__to" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+      <button class="mail__copy glass" type="button" data-copy="{{ profile.email }}" data-press data-liquid><span data-copy-text>Copy</span></button>
+    </div>
+    {% endif %}
+    <p class="end__links">
+      {% if profile.phone %}<a class="link" href="tel:{{ profile.phone|cut:" " }}">{{ profile.phone }}</a>{% endif %}
+      {% if profile.linkedin_url %}<a class="link" href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+      {% if profile.github_url %}<a class="link" href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+      {% if profile.twitter_url %}<a class="link" href="{{ profile.twitter_url }}" target="_blank" rel="noopener">X</a>{% endif %}
+      {% if profile.resume %}<a class="link" href="{{ profile.resume.url }}" download>Résumé (PDF)</a>{% endif %}
+    </p>
+  </div>
+  {% include "portfolio/_foot.html" %}
+</section>
+{{ embedding|json_script:"embedding" }}
 {% endblock %}

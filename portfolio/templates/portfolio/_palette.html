@@ -1,0 +1,28 @@
+<dialog class="palette glass" data-palette aria-label="Search and commands">
+  <div class="palette__head">
+    <input class="palette__input" type="text" placeholder="Go to a project, section or link" aria-label="Search" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" data-palette-input>
+    <button class="palette__close" type="button" data-palette-close>Close</button>
+  </div>
+  <ul class="palette__list" id="palette-list" role="listbox" aria-label="Results" data-palette-list>
+    {% url 'home' as home %}
+    <li role="option" data-group="Go to" data-href="{{ home }}#work">Projects</li>
+    <li role="option" data-group="Go to" data-href="{{ home }}#archive" data-keys="index archive list">Everything I have built</li>
+    <li role="option" data-group="Go to" data-href="{{ home }}#intro" data-keys="bio education">About</li>
+    <li role="option" data-group="Go to" data-href="{{ home }}#skills" data-keys="toolkit stack technologies">Skills</li>
+    <li role="option" data-group="Go to" data-href="{{ home }}#github" data-keys="repositories commits">GitHub activity</li>
+    <li role="option" data-group="Go to" data-href="{{ home }}#record" data-keys="awards hackathons certifications education">Record</li>
+    {% if profile.email %}<li role="option" data-group="Contact" data-action="copy-email" data-value="{{ profile.email }}">Copy email address</li>{% endif %}
+    {% if profile.resume %}<li role="option" data-group="Contact" data-href="{{ profile.resume.url }}" data-download data-keys="cv pdf">Download résumé</li>{% endif %}
+    {% if profile.linkedin_url %}<li role="option" data-group="Contact" data-href="{{ profile.linkedin_url }}" data-external>Open LinkedIn</li>{% endif %}
+    {% if profile.github_url %}<li role="option" data-group="Contact" data-href="{{ profile.github_url }}" data-external data-keys="code">Open GitHub</li>{% endif %}
+    {% if profile.phone %}<li role="option" data-group="Contact" data-href="tel:{{ profile.phone|cut:" " }}" data-keys="phone mobile">Call {{ profile.phone }}</li>{% endif %}
+    {% for p in commands %}<li role="option" data-group="Projects" data-href="{{ p.get_absolute_url }}" data-keys="{{ p.stack }} {{ p.get_category_display }}">{{ p.title }}</li>{% endfor %}
+    <li role="option" data-group="This site" data-action="sculpture" data-value="raw" data-home>Sculpture: raw data</li>
+    <li role="option" data-group="This site" data-action="sculpture" data-value="clusters" data-home>Sculpture: clusters</li>
+    <li role="option" data-group="This site" data-action="sculpture" data-value="boundary" data-home>Sculpture: decision boundary</li>
+    <li role="option" data-group="This site" data-action="sculpture" data-value="representation" data-home>Sculpture: learned representation</li>
+    <li role="option" data-group="This site" data-action="effects" data-keys="motion animation glass transparency reduce">Turn effects on or off</li>
+  </ul>
+  <p class="palette__none" data-palette-none hidden>Nothing here matches that.</p>
+  <p class="palette__hint" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> to move <kbd>↵</kbd> to open <kbd>esc</kbd> to close</p>
+</dialog>

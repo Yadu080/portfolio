@@ -47,7 +47,7 @@ PROFILE = dict(
     full_name="Yadunandan M Nimbalkar",
     hero_first_line="Yadunandan",
     hero_second_line="Nimbalkar",
-    role="AI / ML Engineer",
+    role="AI/ML & Software Engineer",
     statement="I build AI systems that *show their work.*",
     manifesto=(
         "I'm a computer science student in Bengaluru specialising in AI & ML. I like models that "
@@ -64,7 +64,7 @@ PROFILE = dict(
     timezone="Asia/Kolkata",
     currently="B.E. Computer Science (AI & ML) · Global Academy of Technology · Class of 2027",
     open_to_work=True,
-    availability_text="Open to AI Engineer & Data Scientist roles — on-site, hybrid or remote",
+    availability_text="Open to AI, machine learning, software and full-stack roles — on-site, hybrid or remote",
     email="yadunandanmn@gmail.com",
     phone="+91 81972 88398",
     github_username="Yadu080",
@@ -72,6 +72,8 @@ PROFILE = dict(
     linkedin_url="https://www.linkedin.com/in/yadunandan-m-nimbalkar-45950b211/",
     twitter_url="https://x.com/Techyness_8",
     closing_heading="Let's build something that *shows its work.*",
+    footnote="I also publish a tech news site, *Thebootlog*.",
+    footnote_url="https://thebootlog.com/",
     meta_description=(
         "Portfolio of Yadunandan M Nimbalkar — AI/ML engineer building recommendation systems, RAG "
         "assistants, speech and vision models in Bengaluru."
@@ -125,6 +127,35 @@ New users have no learned embedding, so one is synthesised by averaging the item
 """,
     ),
     dict(
+        title="FocusGuard", kicker="Give any app a daily limit. When the time is up, it closes.",
+        summary="An offline Android app limiter with daily limits, schedules and a focus lock for the whole phone. No ads, no account and no internet permission, so nothing can leave the phone over the network.",
+        year=2026, category="mobile", role="Solo build", context="Android · Digital wellbeing",
+        stack="Kotlin, Jetpack Compose, Room, Android SDK",
+        repo_url=GH + "focusguard", github_repo="Yadu080/focusguard",
+        extra_url=GH + "focusguard/releases/latest", extra_label="Download the APK",
+        cover="focusguard-screens.webp", cover_style="bars", featured=True, order=6, stars=1, language="Kotlin",
+        metrics=[("0", "internet access: the permission is never requested"),
+                 ("~10 MB", "of memory while the part that watches the clock idles"),
+                 ("~3 MB", "download, for Android 14 and newer")],
+        body="""
+## The idea
+Give any app a time budget for the day. FocusGuard gives a heads-up five minutes and one minute before it runs out, then shows a full-screen block and goes Home.
+
+## How it works
+- A small service in its own process is told when the app in front changes. **Nothing is polled.** For a limited app it asks Android how long it has been used today, then sets one timer for the next heads-up or the moment the time runs out.
+- The focus timer keeps nothing running either: Android counts the notification down and a single exact alarm ends each round.
+- The soothing sounds (drift, rain, ocean, campfire, deep hum) are synthesised on the phone.
+
+## Staying honest with yourself
+- **Strict mode** makes loosening a limit wait ten minutes, and changing the clock does not reopen a used-up app.
+- **Uninstall protection** keeps FocusGuard on the phone until someone you chose passes on a one-time code.
+- **Deep focus** locks the whole phone for a round, while calls, alarms and emergencies still get through.
+
+## Private by construction
+There is no internet permission. Limits and history live in the app's private storage, and cloud backup and device transfer are switched off.
+""",
+    ),
+    dict(
         title="Business Entity Resolution",
         kicker="Knowing when two messy records are the same business — and when they are not.",
         summary=(
@@ -133,7 +164,7 @@ New users have no learned embedding, so one is synthesised by averaging the item
         ),
         year=2026, category="data", role="Team of 4", context="Amazon ML Challenge 2026 · 72-hour hackathon",
         stack="Python, LightGBM, pandas, NumPy, numba, rapidfuzz, scikit-learn",
-        cover_style="constellation", featured=True, order=2,
+        cover_style="constellation", featured=True, order=7,
         gallery=[("amazon-ml-rank.webp", "Final standing: rank 652, overall score 0.983806.")],
         metrics=[("652", "rank among 32,000+ teams"), ("0.9838", "overall score (macro F0.5)"),
                  ("24M", "business records normalised across three sources"), ("72 h", "from problem statement to final submission")],
@@ -166,7 +197,7 @@ Built in 72 hours with Aadithya A R, Rudraksh Joshi and Kenisha P.
         stack="Python, Flask, SQLite, React, TypeScript, IBM LinuxONE",
         repo_url=GH + "silence-engine", github_repo="Yadu080/silence-engine",
         cover="silence-dashboard.webp", gallery=[("silence-map.jpg", "The silence map — amber cells fell below expectation, hatched cells have no trustworthy data")],
-        cover_style="grid", featured=True, order=3,
+        cover_style="grid", featured=True, order=8,
         metrics=[("4", "triage hypotheses, each with evidence for and against"), ("8 wk", "strictly causal same-weekday baseline"),
                  ("s390x", "runs on IBM LinuxONE as well as macOS and Linux"), ("100%", "synthetic data — no real-world claims")],
         body="""
@@ -203,7 +234,7 @@ The silence map shows each service as a row and each day as a cell: amber means 
         repo_url=GH + "musicdna", github_repo="Yadu080/musicdna",
         cover="musicdna-galaxy.png",
         gallery=[("musicdna-landing.png", "Landing — “Your taste, mapped.”"), ("musicdna-report.png", "The DNA report: archetype, genre gravity and eras")],
-        cover_style="constellation", featured=True, order=4,
+        cover_style="constellation", featured=True, order=9,
         metrics=[("118", "tests, strict TypeScript"), ("60 fps", "on an 8 GB MacBook Air, no GPU"),
                  ("1", "draw call for every star in the galaxy"), ("8", "musical archetypes")],
         body="""
@@ -269,7 +300,7 @@ Temperature-scaling each model *before* combining them lifted every classical co
         year=2026, category="health", role="Co-developed · team of 6", context="AI for health · Paper at ICITEEB-2026",
         stack="Python, PyTorch, wav2vec2-XLS-R, scikit-learn, XGBoost, LightGBM, Flask",
         repo_url=GH + "Parkinson-s_voice_detection", github_repo="Yadu080/Parkinson-s_voice_detection",
-        cover="voicepd-home.webp", cover_style="bars", featured=True, order=6,
+        cover="voicepd-home.webp", cover_style="bars", featured=True, order=5,
         gallery=[("voicepd-iciteeb-certificate.webp", "Certificate of participation: paper presented at ICITEEB-2026, Chandigarh University, 18–19 September 2026.")],
         metrics=[("0.972", "cross-validated AUC (± 0.034)"), ("95.1%", "subject-level accuracy, 58 of 61"),
                  ("0.31", "AUC of hand-crafted features across languages — why we shipped wav2vec2"), ("3 s", "of “aaah” is enough")],
@@ -301,7 +332,7 @@ We wrote this work up as **“Early Detection of Parkinson’s Disease using Mac
         ),
         year=2026, category="genai", role="Team of 3 · CodeSickos", context="Google Gen AI Academy APAC · Top 20",
         stack="Python, Pandas, Streamlit, Gemini API, Vertex AI, Docker, Cloud Run, Cloud Build",
-        repo_url=GH + "CivicPulse-AI", github_repo="Yadu080/CivicPulse-AI", cover="civicpulse-dashboard.webp", cover_style="rings", featured=True, order=7,
+        repo_url=GH + "CivicPulse-AI", github_repo="Yadu080/CivicPulse-AI", cover="civicpulse-dashboard.webp", cover_style="rings", featured=True, order=2,
         metrics=[("Top 20", "of 1,500+ teams across 12 APAC nations"), ("4", "metric priority scoreboard"),
                  ("0", "API keys stored in production — keyless Vertex AI auth"), ("4", "input formats: CSV, JSON, PDF, text")],
         body="""
@@ -325,7 +356,7 @@ Selected 20th among the top 100 teams out of 1,500+ in the Google Gen AI Academy
         year=2026, category="security", role="Team project", context="Adversarial ML security",
         stack="PyTorch, FastAPI, SQLAlchemy, React, Material-UI, Captum, SHAP, Docker",
         repo_url=GH + "Model_Hunter", github_repo="Yadu080/Model_Hunter",
-        cover="modelhunter-dashboard.webp", cover_style="grid", featured=True, order=5,
+        cover="modelhunter-dashboard.webp", cover_style="grid", featured=True, order=4,
         metrics=[("5", "attacks: FGSM, PGD, C&W, ZOO, HopSkipJump"), ("3", "defence families, compared run by run"),
                  ("0–100", "robustness score from adversarial accuracy, attack success and retained confidence"), ("27", "backend tests passing")],
         body="""
@@ -359,7 +390,7 @@ Scores are classed weak (0–30), moderate (31–60) or strong (61–100). Nothi
         year=2026, category="genai", role="Solo build", context="Retrieval-augmented generation",
         stack="Python, FastAPI, FAISS, Sentence-Transformers, Groq, Next.js",
         repo_url=GH + "AI-Codebase-Analyzer", live_url="https://democodebaseanalyser-q.streamlit.app/",
-        github_repo="Yadu080/AI-Codebase-Analyzer", cover="codebase-analyzer.webp", cover_style="constellation", order=11, stars=3,
+        github_repo="Yadu080/AI-Codebase-Analyzer", cover="codebase-analyzer.webp", cover_style="constellation", featured=True, order=3, stars=3,
         metrics=[("384-d", "MiniLM embeddings"), ("Top-5", "retrieved chunks to Llama 3.3 70B"), ("SHA", "indexes cached per commit")],
         body="Clones a public repository, splits it into semantically meaningful chunks, embeds them into a FAISS index and answers questions with the actual code as context. A static AST import graph maps module dependencies without executing anything, and the pipeline is hardened against command injection, memory blow-ups, vendored-code noise and cross-session leakage.",
     ),
@@ -520,7 +551,7 @@ TIMELINE = [
 ]
 
 SKILLS = [
-    ("Languages", "Python, SQL, TypeScript, JavaScript, Java, C", True),
+    ("Languages", "Python, SQL, TypeScript, JavaScript, Kotlin, Java, C", True),
     ("Machine learning", "PyTorch, scikit-learn, XGBoost, LightGBM, TensorFlow, Keras, Pandas, NumPy, SHAP, LIME", True),
     ("Generative AI & NLP", "LLMs, RAG, LangGraph, Prompt engineering, Hugging Face Transformers, Sentence-Transformers, FAISS, ChromaDB, Gemini API, Groq API, Google ADK", True),
     ("Engineering", "FastAPI, Flask, Django, REST APIs, Streamlit, React, Next.js, Three.js, Tailwind CSS", False),
@@ -547,9 +578,7 @@ class Command(BaseCommand):
         for k, v in PROFILE.items():
             setattr(profile, k, v)
         profile.save()
-        if not profile.hero_image and (f := optimised("hero-flow.webp", max_width=2400)):
-            profile.hero_image.save(f.name, f, save=True)
-        if not profile.case_image and (f := optimised("case-flow.webp", max_width=2400)):
+        if not profile.case_image and (f := optimised("case-surface.webp", max_width=2400)):
             profile.case_image.save(f.name, f, save=True)
 
         for i, (value, label, note) in enumerate(STATS):

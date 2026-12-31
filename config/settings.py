@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.humanize",
     "portfolio",
 ]
 
@@ -58,7 +59,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
             ],
-            "builtins": ["portfolio.templatetags.portfolio_tags"],
+            "builtins": ["portfolio.templatetags.portfolio_tags", "django.contrib.humanize.templatetags.humanize"],
         },
     },
 ]
@@ -92,6 +93,9 @@ MEDIA_ROOT = Path(os.environ.get("DJANGO_MEDIA_ROOT", BASE_DIR / "media"))
 # GitHub Pages repository the studio publishes to ("owner/name").
 # Empty = <github_username>/<github_username>.github.io from Site profile.
 PUBLISH_REPO = os.environ.get("PORTFOLIO_PUBLISH_REPO", "")
+
+# Public repositories to leave out of the site's GitHub section, by name.
+GITHUB_HIDDEN_REPOS = ["filter-bubble-mesa"]
 
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
