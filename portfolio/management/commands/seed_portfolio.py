@@ -103,7 +103,7 @@ PROJECTS = [
         github_repo="Yadu080/Two-Tower_Recommendation_System",
         cover="recomai-landing.png", gallery=[("recomai-genres.png", "Cold-start genre picker — a taste vector from three clicks")],
         cover_style="constellation", featured=True, order=1, stars=1,
-        metrics=[("29.5%", "Recall@100 on 2,000 held-out users"), ("~20 ms", "retrieval → ranked results"),
+        metrics=[("29.5%", "Recall@100 on 2,000 sampled users"), ("~20 ms", "retrieval → ranked results"),
                  ("0.93", "honest validation AUC after a leakage audit (was 0.98)"), ("10,523", "films in the served catalogue")],
         body="""
 ## The problem
@@ -122,7 +122,7 @@ The first ranker reported a validation AUC of 0.98 — too good to be true. Trac
 New users have no learned embedding, so one is synthesised by averaging the item vectors of films in their chosen genres — placing them in the same space as trained users with no special-casing downstream.
 
 ## Results
-- Recall@10 = 11.7% (about 123× random), Recall@100 = 29.5%, NDCG@100 = 11.2% on 2,000 held-out users
+- Recall@10 = 11.7% (about 123× random), Recall@100 = 29.5%, NDCG@100 = 11.2% on 2,000 sampled users
 - ~20 ms typical latency from retrieval to ranked results, served by FastAPI + PostgreSQL
 """,
     ),
